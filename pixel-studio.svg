@@ -15,7 +15,7 @@
 
   <rect x="332" y="68" width="394" height="58" fill="#f3e8d2"/>
   <rect x="326" y="62" width="406" height="70" fill="none" stroke="#10151c" stroke-width="6"/>
-  <text x="529" y="108" text-anchor="middle" fill="#20232b" font-family="monospace" font-size="31" font-weight="700" letter-spacing="3">GNANA TEJA</text>
+  <text x="529" y="105" text-anchor="middle" fill="#20232b" font-family="monospace" font-size="24" font-weight="700" letter-spacing="1">B V B S N D S GNANA TEJA</text>
 
   <rect x="786" y="82" width="88" height="88" rx="44" fill="#f3e8d2" stroke="#11171d" stroke-width="6"/>
   <path d="M830 101v24l18 11" fill="none" stroke="#34323a" stroke-width="5"/>
