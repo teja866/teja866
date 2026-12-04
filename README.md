@@ -1,102 +1,82 @@
 <div align="center">
 
-# 👋 Hi, I'm Gnana Teja
+# B V B S N D S GNANA TEJA
 
-### BONTHALA V B S N D S GNANA TEJA
+### Computer Science Engineering student · K L University
 
-🎓 Computer Science Engineering Student @ K L University  
-💻 Programmer • Problem Solver • Technology Enthusiast
+Programmer · Problem Solver · Technology Enthusiast
 
-<br>
+<img src="./pixel-studio.svg" alt="Pixel art of Gnana Teja's coding room" width="100%">
 
-<a href="https://github.com/teja866">
-  <img src="https://img.shields.io/badge/GitHub-teja866-181717?style=for-the-badge&logo=github&logoColor=white">
-</a>
+My little coding room: projects on screen, tools on the shelf, and a sunny window.
 
-<a href="https://www.linkedin.com/in/bonthala-gnana-teja">
-  <img src="https://img.shields.io/badge/LinkedIn-Gnana%20Teja-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white">
-</a>
+[GitHub profile](https://github.com/teja866) · [LinkedIn](https://www.linkedin.com/in/bonthala-gnana-teja)
 
 </div>
+
+---
+
+## > ABOUT
+
+<table>
+  <tr>
+    <td>
+      <strong>B V B S N D S GNANA TEJA</strong><br>
+      Computer Science Engineering student at K L University.<br>
+      I enjoy building practical applications, solving problems, and learning new technologies.<br><br>
+      <img src="https://img.shields.io/github/followers/teja866?style=flat&label=followers&color=26c65b" alt="GitHub followers">
+      <img src="https://img.shields.io/badge/24-public%20repositories-26c65b?style=flat" alt="24 public repositories">
+    </td>
+    <td width="130" align="center">
+      <img src="https://github.com/teja866.png" width="96" alt="Gnana Teja's GitHub avatar">
+    </td>
+  </tr>
+</table>
+
+## > STATS
 
 <div align="center">
 
-![snake gif](https://raw.githubusercontent.com/teja866/teja866/output/github-snake-dark.svg)
+<img src="https://github-readme-stats.vercel.app/api?username=teja866&show_icons=true&hide_border=true&theme=github_dark&title_color=26c65b&icon_color=26c65b" height="155" alt="GitHub profile statistics">
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=teja866&hide_border=true&theme=github-dark-blue&ring=26c65b&fire=26c65b&currStreakLabel=26c65b" height="155" alt="GitHub contribution streak">
+
 </div>
 
----
+## > PROJECTS
 
-## 👨‍💻 About Me
+<div align="center">
 
-I'm a Computer Science Engineering student at **K L University**, passionate about programming, software development, problem solving, and building practical applications.
+<a href="https://github.com/teja866/SOAPROJECT">
+  <img src="https://github-readme-stats.vercel.app/api/pin/?username=teja866&repo=SOAPROJECT&hide_border=true&theme=github_dark&title_color=26c65b" alt="CinePass project repository card">
+</a>
+<a href="https://github.com/teja866/healthcare-platform">
+  <img src="https://github-readme-stats.vercel.app/api/pin/?username=teja866&repo=healthcare-platform&hide_border=true&theme=github_dark&title_color=26c65b" alt="Healthcare platform project repository card">
+</a>
 
-I enjoy learning new technologies, working on projects, solving programming problems, and continuously improving my development skills.
+</div>
 
-- 🎓 Computer Science Engineering — **K L University**
-- 💻 Programming with **C & Python**
-- 🧠 Interested in **Data Structures & Algorithms**
-- 🚀 Exploring **Software & Full-Stack Development**
-- 🔧 Building practical projects and experimenting with new technologies
-- 📚 Always learning and improving
-- 🎯 Aspiring Software Engineer
+## > LANGUAGES
 
----
+<div align="center">
 
-## 🛠️ Tech Stack
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=teja866&layout=compact&hide_border=true&theme=github_dark&title_color=26c65b" alt="Most used programming languages">
 
-### 💻 Programming Languages
+</div>
 
-<p>
-  <img src="https://skillicons.dev/icons?i=c,python" />
-</p>
+## > ACTIVITY
 
-### 🔧 Tools
+<div align="center">
 
-<p>
-  <img src="https://skillicons.dev/icons?i=git,github,vscode" />
-</p>
+![GitHub contribution activity](https://ghchart.rshah.org/26c65b/teja866)
 
----
+![Contribution snake animation](https://raw.githubusercontent.com/teja866/teja866/output/github-snake-dark.svg)
 
-## 🚀 Featured Projects
+</div>
 
-### 🎬 CinePass
+## > TOOLKIT
 
-A modern movie ticket booking platform designed to provide a smooth booking experience with real-time seat synchronization.
+<div align="center">
 
-**Tech Stack**
+<img src="https://skillicons.dev/icons?i=c,python,react,spring,postgres,git,github,vscode" alt="C, Python, React, Spring, PostgreSQL, Git, GitHub, and VS Code">
 
-`React` `Spring Boot` `PostgreSQL`
-
-🔗 [View Project](https://github.com/teja866/SOAPROJECT)
-
----
-
-### 💡 More Projects
-
-I'm continuously working on new projects focused on:
-
-- Full-Stack Development
-- Backend Development
-- Database Applications
-- Programming & Problem Solving
-- Cloud Technologies
-- AI & Machine Learning
-
----
-
-## 🧠 Currently Learning
-
-```text
-C
-Python
-Data Structures & Algorithms
-Problem Solving
-Web Development
-Backend Development
-Database Management
-Cloud Technologies
-
-```
-
-
+</div>
