@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="255" viewBox="0 0 880 255" role="img" aria-labelledby="title description">
+  <title id="title">Featured projects</title>
+  <desc id="description">SOAPROJECT, a CinePass movie booking app, and teja866, the GitHub profile README repository.</desc>
+  <text x="2" y="34" fill="#26c65b" font-family="monospace" font-size="26">&gt; PROJECTS</text>
+  <path d="M206 25h670" stroke="#28303a" stroke-width="2" stroke-dasharray="6 8"/>
+
+  <rect x="1" y="54" width="427" height="188" rx="14" fill="#151a22" stroke="#28303a" stroke-width="2"/>
+  <rect x="18" y="84" width="96" height="96" rx="9" fill="#6c692b"/>
+  <g fill="#e6d94d">
+    <rect x="42" y="96" width="12" height="12"/><rect x="66" y="96" width="12" height="12"/>
+    <rect x="30" y="108" width="12" height="12"/><rect x="54" y="108" width="12" height="12"/><rect x="78" y="108" width="12" height="12"/>
+    <rect x="30" y="120" width="12" height="12"/><rect x="42" y="120" width="12" height="12"/><rect x="66" y="120" width="12" height="12"/><rect x="78" y="120" width="12" height="12"/>
+    <rect x="42" y="132" width="12" height="12"/><rect x="54" y="132" width="12" height="12"/><rect x="66" y="132" width="12" height="12"/>
+    <rect x="30" y="144" width="12" height="12"/><rect x="54" y="144" width="12" height="12"/><rect x="78" y="144" width="12" height="12"/>
+    <rect x="42" y="156" width="12" height="12"/><rect x="66" y="156" width="12" height="12"/>
+  </g>
+  <text x="134" y="104" fill="#f3f6fb" font-family="monospace" font-size="17" font-weight="700">SOAPROJECT</text>
+  <text x="134" y="132" fill="#929ba6" font-family="sans-serif" font-size="14">CinePass movie ticket booking</text>
+  <text x="134" y="155" fill="#929ba6" font-family="sans-serif" font-size="14">Real-time seat synchronization</text>
+  <text x="134" y="216" fill="#26c65b" font-family="monospace" font-size="15">* 0</text>
+  <rect x="347" y="198" width="18" height="18" fill="#f1e05a"/>
+  <text x="350" y="212" fill="#222" font-family="sans-serif" font-size="12" font-weight="700">JS</text>
+  <text x="374" y="212" fill="#929ba6" font-family="monospace" font-size="12">JavaScript</text>
+
+  <rect x="450" y="54" width="428" height="188" rx="14" fill="#151a22" stroke="#28303a" stroke-width="2"/>
+  <rect x="468" y="84" width="96" height="96" rx="9" fill="#3c4248"/>
+  <g fill="#8b949e">
+    <rect x="492" y="96" width="12" height="12"/><rect x="516" y="96" width="12" height="12"/>
+    <rect x="480" y="108" width="12" height="12"/><rect x="504" y="108" width="12" height="12"/><rect x="528" y="108" width="12" height="12"/>
+    <rect x="480" y="120" width="12" height="12"/><rect x="492" y="120" width="12" height="12"/><rect x="516" y="120" width="12" height="12"/><rect x="528" y="120" width="12" height="12"/>
+    <rect x="492" y="132" width="12" height="12"/><rect x="504" y="132" width="12" height="12"/><rect x="516" y="132" width="12" height="12"/>
+    <rect x="480" y="144" width="12" height="12"/><rect x="504" y="144" width="12" height="12"/><rect x="528" y="144" width="12" height="12"/>
+    <rect x="492" y="156" width="12" height="12"/><rect x="516" y="156" width="12" height="12"/>
+  </g>
+  <text x="588" y="104" fill="#f3f6fb" font-family="monospace" font-size="17" font-weight="700">teja866</text>
+  <text x="588" y="132" fill="#929ba6" font-family="sans-serif" font-size="14">GitHub profile README</text>
+  <text x="588" y="155" fill="#929ba6" font-family="sans-serif" font-size="14">Pixel Studio profile design</text>
+  <text x="588" y="216" fill="#26c65b" font-family="monospace" font-size="15">* 0</text>
+</svg>

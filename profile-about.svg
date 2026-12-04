@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="180" viewBox="0 0 880 180" role="img" aria-labelledby="title description">
+  <title id="title">About Gnana Teja</title>
+  <desc id="description">Computer Science Engineering student at K L University, working on coding-solutions and personal projects.</desc>
+  <rect x="1" y="1" width="878" height="178" rx="14" fill="#151a22" stroke="#28303a" stroke-width="2"/>
+  <text x="32" y="42" fill="#26c65b" font-family="monospace" font-size="18">&gt; ABOUT</text>
+  <text x="32" y="88" fill="#f3f6fb" font-family="sans-serif" font-size="29" font-weight="800" letter-spacing="1">B V B S N D S GNANA TEJA</text>
+  <text x="32" y="119" fill="#c1c8d0" font-family="sans-serif" font-size="17">Computer Science Engineering student at K L University.</text>
+  <text x="32" y="143" fill="#c1c8d0" font-family="sans-serif" font-size="17">Working on coding-solutions and practical projects.</text>
+  <text x="32" y="166" fill="#929ba6" font-family="monospace" font-size="12">0 followers  ·  24 repositories  ·  0 stars</text>
+
+  <rect x="744" y="30" width="104" height="118" fill="#0d1117" stroke="#e6edf3" stroke-width="4"/>
+  <rect x="754" y="40" width="84" height="98" fill="#19212b" stroke="#c7d0d9" stroke-width="3"/>
+  <rect x="766" y="52" width="60" height="30" fill="#b95e61"/>
+  <rect x="776" y="52" width="10" height="16" fill="#e7b6b5"/>
+  <rect x="801" y="52" width="10" height="16" fill="#e7b6b5"/>
+  <rect x="766" y="92" width="60" height="30" fill="#b95e61"/>
+  <rect x="776" y="92" width="10" height="16" fill="#e7b6b5"/>
+  <rect x="801" y="92" width="10" height="16" fill="#e7b6b5"/>
+</svg>
