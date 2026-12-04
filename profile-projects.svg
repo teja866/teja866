@@ -22,18 +22,18 @@
   <text x="350" y="212" fill="#222" font-family="sans-serif" font-size="12" font-weight="700">JS</text>
   <text x="374" y="212" fill="#929ba6" font-family="monospace" font-size="12">JavaScript</text>
 
-  <rect x="450" y="54" width="428" height="188" rx="14" fill="#151a22" stroke="#28303a" stroke-width="2"/>
-  <rect x="468" y="84" width="96" height="96" rx="9" fill="#3c4248"/>
+  <rect x="440" y="54" width="438" height="188" rx="14" fill="#151a22" stroke="#28303a" stroke-width="2"/>
+  <rect x="458" y="84" width="96" height="96" rx="9" fill="#3c4248"/>
   <g fill="#8b949e">
-    <rect x="492" y="96" width="12" height="12"/><rect x="516" y="96" width="12" height="12"/>
-    <rect x="480" y="108" width="12" height="12"/><rect x="504" y="108" width="12" height="12"/><rect x="528" y="108" width="12" height="12"/>
-    <rect x="480" y="120" width="12" height="12"/><rect x="492" y="120" width="12" height="12"/><rect x="516" y="120" width="12" height="12"/><rect x="528" y="120" width="12" height="12"/>
-    <rect x="492" y="132" width="12" height="12"/><rect x="504" y="132" width="12" height="12"/><rect x="516" y="132" width="12" height="12"/>
-    <rect x="480" y="144" width="12" height="12"/><rect x="504" y="144" width="12" height="12"/><rect x="528" y="144" width="12" height="12"/>
-    <rect x="492" y="156" width="12" height="12"/><rect x="516" y="156" width="12" height="12"/>
+    <rect x="482" y="96" width="12" height="12"/><rect x="506" y="96" width="12" height="12"/>
+    <rect x="470" y="108" width="12" height="12"/><rect x="494" y="108" width="12" height="12"/><rect x="518" y="108" width="12" height="12"/>
+    <rect x="470" y="120" width="12" height="12"/><rect x="482" y="120" width="12" height="12"/><rect x="506" y="120" width="12" height="12"/><rect x="518" y="120" width="12" height="12"/>
+    <rect x="482" y="132" width="12" height="12"/><rect x="494" y="132" width="12" height="12"/><rect x="506" y="132" width="12" height="12"/>
+    <rect x="470" y="144" width="12" height="12"/><rect x="494" y="144" width="12" height="12"/><rect x="518" y="144" width="12" height="12"/>
+    <rect x="482" y="156" width="12" height="12"/><rect x="506" y="156" width="12" height="12"/>
   </g>
-  <text x="588" y="104" fill="#f3f6fb" font-family="monospace" font-size="17" font-weight="700">teja866</text>
-  <text x="588" y="132" fill="#929ba6" font-family="sans-serif" font-size="14">GitHub profile README</text>
-  <text x="588" y="155" fill="#929ba6" font-family="sans-serif" font-size="14">Pixel Studio profile design</text>
-  <text x="588" y="216" fill="#26c65b" font-family="monospace" font-size="15">* 0</text>
+  <text x="578" y="104" fill="#f3f6fb" font-family="monospace" font-size="17" font-weight="700">teja866</text>
+  <text x="578" y="132" fill="#929ba6" font-family="sans-serif" font-size="14">GitHub profile README</text>
+  <text x="578" y="155" fill="#929ba6" font-family="sans-serif" font-size="14">Pixel Studio profile design</text>
+  <text x="578" y="216" fill="#26c65b" font-family="monospace" font-size="15">* 0</text>
 </svg>
