@@ -32,10 +32,32 @@
   <rect x="690" y="346" width="16" height="75" fill="#553d30"/>
   <rect x="365" y="189" width="280" height="133" fill="#171c27" stroke="#10151c" stroke-width="8"/>
   <rect x="380" y="204" width="250" height="100" fill="#253b3c"/>
-  <text x="394" y="226" fill="#77d69b" font-family="monospace" font-size="13">gnana@pixel-studio:~$</text>
-  <text x="394" y="247" fill="#77d69b" font-family="monospace" font-size="13">building practical things...</text>
-  <text x="394" y="268" fill="#77d69b" font-family="monospace" font-size="13">C  /  PYTHON  /  REACT</text>
-  <text x="394" y="289" fill="#d9e3dc" font-family="monospace" font-size="13">project: CinePass</text>
+  <defs>
+    <clipPath id="terminal-screen">
+      <rect x="386" y="208" width="238" height="92"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#terminal-screen)">
+    <g fill="#77d69b" font-family="monospace" font-size="10">
+      <text x="394" y="222">$ git log --oneline</text>
+      <text x="394" y="240">coding-solutions: update global stats</text>
+      <text x="394" y="258">First Matching Character | Python</text>
+      <text x="394" y="276">CinePass: enterprise README</text>
+      <text x="394" y="294">TRIOCINEMAS: dynamic manager portal</text>
+      <text x="394" y="312">$ git log --oneline</text>
+      <text x="394" y="330">coding-solutions: update global stats</text>
+      <text x="394" y="348">First Matching Character | Python</text>
+      <text x="394" y="366">CinePass: enterprise README</text>
+      <text x="394" y="384">TRIOCINEMAS: dynamic manager portal</text>
+      <rect x="514" y="213" width="5" height="9" fill="#d9e3dc">
+        <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+      </rect>
+      <rect x="514" y="303" width="5" height="9" fill="#d9e3dc">
+        <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+      </rect>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="0 -90" dur="7s" repeatCount="indefinite"/>
+    </g>
+  </g>
   <rect x="487" y="322" width="38" height="7" fill="#58616a"/>
   <rect x="474" y="329" width="64" height="7" fill="#58616a"/>
 

@@ -8,7 +8,7 @@ Programmer · Problem Solver · Technology Enthusiast
 
 <img src="./pixel-studio.svg" alt="Pixel art of Gnana Teja's coding room" width="100%">
 
-My little coding room: projects on screen, tools on the shelf, and a sunny window.
+The monitor loops through recent commits; the room is built from my projects and tools.
 
 [GitHub profile](https://github.com/teja866) · [LinkedIn](https://www.linkedin.com/in/bonthala-gnana-teja)
 
@@ -33,35 +33,18 @@ My little coding room: projects on screen, tools on the shelf, and a sunny windo
   </tr>
 </table>
 
-## > STATS
+## > PROFILE STATUS
 
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api?username=teja866&show_icons=true&hide_border=true&theme=github_dark&title_color=26c65b&icon_color=26c65b" height="155" alt="GitHub profile statistics">
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=teja866&hide_border=true&theme=github-dark-blue&ring=26c65b&fire=26c65b&currStreakLabel=26c65b" height="155" alt="GitHub contribution streak">
-
-</div>
+| PUBLIC REPOSITORIES | FOLLOWERS | PUBLIC STARS |
+|:---:|:---:|:---:|
+| 24 | 0 | 0 |
 
 ## > PROJECTS
 
-<div align="center">
-
-<a href="https://github.com/teja866/SOAPROJECT">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=teja866&repo=SOAPROJECT&hide_border=true&theme=github_dark&title_color=26c65b" alt="CinePass project repository card">
-</a>
-<a href="https://github.com/teja866/healthcare-platform">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=teja866&repo=healthcare-platform&hide_border=true&theme=github_dark&title_color=26c65b" alt="Healthcare platform project repository card">
-</a>
-
-</div>
-
-## > LANGUAGES
-
-<div align="center">
-
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=teja866&layout=compact&hide_border=true&theme=github_dark&title_color=26c65b" alt="Most used programming languages">
-
-</div>
+| Project | What it does | Stack |
+|:---|:---|:---|
+| [CinePass](https://github.com/teja866/SOAPROJECT) | Movie ticket booking with real-time seat synchronization | React · Spring Boot · PostgreSQL |
+| [Healthcare Platform](https://github.com/teja866/healthcare-platform) | Healthcare platform using AWS and Supabase | TypeScript |
 
 ## > ACTIVITY
 
@@ -80,3 +63,5 @@ My little coding room: projects on screen, tools on the shelf, and a sunny windo
 <img src="https://skillicons.dev/icons?i=c,python,react,spring,postgres,git,github,vscode" alt="C, Python, React, Spring, PostgreSQL, Git, GitHub, and VS Code">
 
 </div>
+
+Primary repository languages: **JavaScript · TypeScript · Python · Java · HTML**
