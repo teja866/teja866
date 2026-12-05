@@ -7,6 +7,7 @@ import html
 import json
 import os
 import re
+from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -251,6 +252,16 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
 
     room_path = ROOT / "pixel-studio.svg"
     room = room_path.read_text(encoding="utf-8")
+    language_counts = Counter(
+        repo["language"] for repo in repos if repo.get("language")
+    )
+    languages = sorted(
+        language_counts,
+        key=lambda language: (-language_counts[language], language.casefold()),
+    )[:5]
+    languages.extend(["No language data"] * (5 - len(languages)))
+    for index, language in enumerate(languages, 1):
+        room = replace_text(room, f"book-language-{index}", language)
     for index, message in enumerate(messages, 1):
         room = replace_text(room, f"monitor-commit-{index}", message)
         room = replace_text(room, f"monitor-commit-{index}-loop", message)

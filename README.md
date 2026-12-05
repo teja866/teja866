@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="./pixel-studio.svg" alt="Pixel art coding room with a scrolling commit display" width="100%">
+<img src="./pixel-studio.svg" alt="Animated pixel-art coding room: the monitor cycles through code and project previews, the clock and sky follow local time, and the cat and plant move." width="100%">
 
 </div>
 
-The monitor scrolls my recent commit messages; the shelf holds a book for each language I use.
+The monitor rotates through recent commits and project previews. The bookshelf labels my most-used repository languages; open the room image to inspect each book's tooltip.
 
 [GitHub](https://github.com/teja866)
 
