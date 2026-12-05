@@ -59,20 +59,15 @@
   </g>
   <rect x="760" y="274" width="170" height="10" fill="#714c37"/>
 
-  <g id="desk-chair">
-    <rect x="506" y="258" width="54" height="61" rx="6" fill="#3b4650" stroke="#252d35" stroke-width="5"/>
-    <rect x="488" y="321" width="96" height="12" rx="5" fill="#56616b"/>
-    <path d="M536 333v35m0-8-37 18m37-18 37 18" fill="none" stroke="#313941" stroke-width="6"/>
-  </g>
   <g id="desk-assembly" transform="translate(0 -34)">
     <rect x="315" y="328" width="390" height="18" fill="#765239"/>
     <rect x="335" y="346" width="16" height="75" fill="#553d30"/>
     <rect x="679" y="346" width="16" height="75" fill="#553d30"/>
-    <path d="M353 218 322 328h62l-29-110Z" fill="#f3d45f" opacity=".12"/>
-    <rect x="350" y="181" width="7" height="110" fill="#87919a"/>
-    <rect x="329" y="166" width="48" height="17" fill="#e8c85b"/>
-    <rect x="322" y="183" width="62" height="5" fill="#a28d50"/>
-    <rect x="337" y="290" width="35" height="4" fill="#c6a84d"/>
+    <path d="M353 252 322 328h62l-29-76Z" fill="#f3d45f" opacity=".12"/>
+    <rect x="350" y="215" width="7" height="110" fill="#87919a"/>
+    <rect x="329" y="200" width="48" height="17" fill="#e8c85b"/>
+    <rect x="322" y="217" width="62" height="5" fill="#a28d50"/>
+    <rect x="337" y="324" width="35" height="4" fill="#c6a84d"/>
     <rect x="659" y="309" width="24" height="18" rx="3" fill="#d8e3e3"/>
     <path d="M683 313h6v9h-6" fill="none" stroke="#d8e3e3" stroke-width="4"/>
     <path d="M665 304c-3-4 3-5 0-9m9 9c-3-4 3-5 0-9" fill="none" stroke="#d8e3e3" stroke-width="2" opacity=".75">
@@ -150,6 +145,11 @@
   <rect x="487" y="322" width="38" height="7" fill="#58616a"/>
   <rect x="474" y="329" width="64" height="7" fill="#58616a"/>
   </g>
+  <g id="desk-chair">
+    <rect x="506" y="258" width="54" height="61" rx="6" fill="#3b4650" stroke="#252d35" stroke-width="5"/>
+    <rect x="488" y="321" width="96" height="12" rx="5" fill="#56616b"/>
+    <path d="M536 333v35m0-8-37 18m37-18 37 18" fill="none" stroke="#313941" stroke-width="6"/>
+  </g>
 
   <g id="desk-plant" transform="translate(60 -27)">
   <rect x="125" y="367" width="44" height="42" fill="#995d3c"/>
@@ -190,7 +190,7 @@
       <rect x="833" y="416" width="8" height="7" fill="#a96336"/>
       <animateTransform attributeName="transform" type="rotate" values="-12 837 416;12 837 416;-12 837 416" dur=".7s" repeatCount="indefinite"/>
     </g>
-    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.28;.32;.95;1" dur="30s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.16;.2;.95;1" dur="30s" repeatCount="indefinite"/>
     <animateTransform attributeName="transform" type="translate" values="0 0;-17 -2;-34 0;-17 -2;0 0" dur="8s" repeatCount="indefinite"/>
   </g>
   <g id="dog-playing" opacity="0">
@@ -207,7 +207,7 @@
       <animate attributeName="cx" values="776;770;776" dur="1.2s" repeatCount="indefinite"/>
       <animate attributeName="cy" values="417;412;417" dur="1.2s" repeatCount="indefinite"/>
     </circle>
-    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.28;.32;.58;.62;1" dur="30s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.16;.2;.36;.4;1" dur="30s" repeatCount="indefinite"/>
     <animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0;0 -7;0 0" dur="1.5s" repeatCount="indefinite"/>
   </g>
   <g id="dog-sleeping" opacity="0">
@@ -220,7 +220,7 @@
       <animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;2 -8;0 -16" dur="2s" repeatCount="indefinite"/>
     </text>
-    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.58;.62;.95;1" dur="30s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.36;.4;.95;1" dur="30s" repeatCount="indefinite"/>
     <animateTransform attributeName="transform" type="translate" values="0 0;0 -1;0 0" dur="3s" repeatCount="indefinite"/>
   </g>
   </g>
