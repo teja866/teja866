@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./pixel-studio.svg" alt="Animated pixel-art coding room: the monitor cycles through code and project previews, the clock and sky follow local time, and the cat and plant move." width="100%">
+<img src="./pixel-studio.svg" alt="Animated pixel-art coding room inspired by the reference design, with a tall desk lamp, raised workstation, swaying potted tree, and dog that walks, plays, and naps." width="100%">
 
 </div>
 

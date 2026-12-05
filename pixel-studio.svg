@@ -60,24 +60,27 @@
   <rect x="760" y="274" width="170" height="10" fill="#714c37"/>
 
   <g id="desk-chair">
-    <rect x="490" y="350" width="72" height="48" rx="8" fill="#3b4650" stroke="#252d35" stroke-width="5"/>
-    <rect x="478" y="388" width="96" height="12" rx="5" fill="#56616b"/>
-    <path d="M526 400v15m0-5-30 9m30-9 30 9" fill="none" stroke="#313941" stroke-width="6"/>
+    <rect x="506" y="258" width="54" height="61" rx="6" fill="#3b4650" stroke="#252d35" stroke-width="5"/>
+    <rect x="488" y="321" width="96" height="12" rx="5" fill="#56616b"/>
+    <path d="M536 333v35m0-8-37 18m37-18 37 18" fill="none" stroke="#313941" stroke-width="6"/>
   </g>
-  <rect x="285" y="328" width="440" height="18" fill="#765239"/>
-  <rect x="305" y="346" width="16" height="75" fill="#553d30"/>
-  <rect x="690" y="346" width="16" height="75" fill="#553d30"/>
-  <path d="M327 286 287 328h82l-35-42Z" fill="#f3d45f" opacity=".12"/>
-  <rect x="319" y="283" width="7" height="42" fill="#87919a"/>
-  <rect x="299" y="268" width="47" height="17" fill="#e8c85b"/>
-  <rect x="292" y="285" width="61" height="5" fill="#a28d50"/>
-  <rect x="305" y="324" width="35" height="4" fill="#c6a84d"/>
-  <rect x="659" y="309" width="24" height="18" rx="3" fill="#d8e3e3"/>
-  <path d="M683 313h6v9h-6" fill="none" stroke="#d8e3e3" stroke-width="4"/>
-  <path d="M665 304c-3-4 3-5 0-9m9 9c-3-4 3-5 0-9" fill="none" stroke="#d8e3e3" stroke-width="2" opacity=".75">
-    <animate attributeName="opacity" values=".1;.8;.1" dur="2.4s" repeatCount="indefinite"/>
-    <animateTransform attributeName="transform" type="translate" values="0 2;0 -3;0 2" dur="2.4s" repeatCount="indefinite"/>
-  </path>
+  <g id="desk-assembly" transform="translate(0 -34)">
+    <rect x="315" y="328" width="390" height="18" fill="#765239"/>
+    <rect x="335" y="346" width="16" height="75" fill="#553d30"/>
+    <rect x="679" y="346" width="16" height="75" fill="#553d30"/>
+    <path d="M353 218 322 328h62l-29-110Z" fill="#f3d45f" opacity=".12"/>
+    <rect x="350" y="181" width="7" height="110" fill="#87919a"/>
+    <rect x="329" y="166" width="48" height="17" fill="#e8c85b"/>
+    <rect x="322" y="183" width="62" height="5" fill="#a28d50"/>
+    <rect x="337" y="290" width="35" height="4" fill="#c6a84d"/>
+    <rect x="659" y="309" width="24" height="18" rx="3" fill="#d8e3e3"/>
+    <path d="M683 313h6v9h-6" fill="none" stroke="#d8e3e3" stroke-width="4"/>
+    <path d="M665 304c-3-4 3-5 0-9m9 9c-3-4 3-5 0-9" fill="none" stroke="#d8e3e3" stroke-width="2" opacity=".75">
+      <animate attributeName="opacity" values=".1;.8;.1" dur="2.4s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 2;0 -3;0 2" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g id="monitor-assembly" transform="translate(45.9 -38) scale(.91 1)">
   <rect x="365" y="189" width="280" height="133" fill="#171c27" stroke="#10151c" stroke-width="8"/>
   <rect x="380" y="204" width="250" height="100" fill="#253b3c"/>
   <defs>
@@ -146,7 +149,9 @@
   </g>
   <rect x="487" y="322" width="38" height="7" fill="#58616a"/>
   <rect x="474" y="329" width="64" height="7" fill="#58616a"/>
+  </g>
 
+  <g id="desk-plant" transform="translate(60 -27)">
   <rect x="125" y="367" width="44" height="42" fill="#995d3c"/>
   <g id="plant-foliage">
     <rect x="132" y="354" width="30" height="15" fill="#367d4b"/>
@@ -159,11 +164,13 @@
     <animateTransform attributeName="transform" type="rotate" values="-3 147 367;3 147 367;-3 147 367" dur="6s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="1;.94;1" dur="3s" repeatCount="indefinite"/>
   </g>
+  </g>
 
-  <rect x="34" y="420" width="932" height="60" fill="#382a24"/>
-  <rect x="34" y="420" width="932" height="8" fill="#50392d"/>
-  <path d="M34 452h932M34 472h932" stroke="#49352c" stroke-width="4"/>
+  <rect x="34" y="382" width="932" height="98" fill="#382a24"/>
+  <rect x="34" y="382" width="932" height="8" fill="#50392d"/>
+  <path d="M34 408h932M34 434h932M34 460h932" stroke="#49352c" stroke-width="4"/>
 
+  <g id="dog-animation" transform="translate(-20 -40)">
   <g id="dog-walking">
     <rect x="778" y="397" width="66" height="21" fill="#c47b42"/>
     <rect x="794" y="391" width="39" height="9" fill="#e3a15c"/>
@@ -209,12 +216,13 @@
     <rect x="838" y="394" width="7" height="10" fill="#75452f"/>
     <path d="M842 404h5" stroke="#382a24" stroke-width="2"/>
     <path d="M797 411h-13l-7-6-6 4 9 10h17" fill="none" stroke="#c47b42" stroke-width="6"/>
-    <text x="866" y="397" fill="#aab5c2" font-family="monospace" font-size="15">Z
+    <text x="866" y="363" fill="#aab5c2" font-family="monospace" font-size="15">Z
       <animate attributeName="opacity" values=".2;1;.2" dur="2s" repeatCount="indefinite"/>
       <animateTransform attributeName="transform" type="translate" values="0 0;2 -8;0 -16" dur="2s" repeatCount="indefinite"/>
     </text>
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.58;.62;.95;1" dur="30s" repeatCount="indefinite"/>
     <animateTransform attributeName="transform" type="translate" values="0 0;0 -1;0 0" dur="3s" repeatCount="indefinite"/>
+  </g>
   </g>
 
   <text x="500" y="505" text-anchor="middle" fill="#aab5c2" font-family="monospace" font-size="15" letter-spacing="2">CODE · CREATE · REPEAT</text>
