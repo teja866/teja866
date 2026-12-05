@@ -1,0 +1,35 @@
+name: Update Pixel Studio room
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile-room
+  cancel-in-progress: false
+
+jobs:
+  update-room:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v4
+
+      - name: Update room to local time
+        run: python3 scripts/update_profile_room.py
+
+      - name: Commit updated room
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pixel-studio.svg
+          if git diff --cached --quiet; then
+            echo "Room is already up to date."
+            exit 0
+          fi
+          git commit -m "Update Pixel Studio room for local time"
+          git push
