@@ -54,10 +54,45 @@ def render_room(svg: str, now: datetime) -> str:
     svg = set_attribute(svg, "window-moon", "display", "inline" if is_night else "none")
     svg = set_attribute(svg, "window-stars", "display", "inline" if is_night else "none")
 
-    minute_angle = local_time.minute * 6
-    hour_angle = (local_time.hour % 12 + local_time.minute / 60) * 30
-    svg = set_attribute(svg, "clock-hour-hand", "transform", f"rotate({hour_angle:.1f} 830 126)")
-    svg = set_attribute(svg, "clock-minute-hand", "transform", f"rotate({minute_angle} 830 126)")
+    minute_angle = local_time.minute * 6 + local_time.second / 10
+    elapsed_hour_seconds = (
+        (local_time.hour % 12) * 3600
+        + local_time.minute * 60
+        + local_time.second
+    )
+    hour_angle = elapsed_hour_seconds / 120
+    minute_text = f"{minute_angle:.1f}"
+    hour_text = f"{hour_angle:.1f}"
+    svg = set_attribute(
+        svg, "clock-hour-hand", "transform", f"rotate({hour_text} 830 126)"
+    )
+    svg = set_attribute(
+        svg, "clock-minute-hand", "transform", f"rotate({minute_text} 830 126)"
+    )
+    svg = set_attribute(
+        svg,
+        "clock-hour-sweep",
+        "from",
+        f"{hour_text} 830 126",
+    )
+    svg = set_attribute(
+        svg,
+        "clock-hour-sweep",
+        "to",
+        f"{hour_angle + 360:.1f} 830 126",
+    )
+    svg = set_attribute(
+        svg,
+        "clock-minute-sweep",
+        "from",
+        f"{minute_text} 830 126",
+    )
+    svg = set_attribute(
+        svg,
+        "clock-minute-sweep",
+        "to",
+        f"{minute_angle + 360:.1f} 830 126",
+    )
 
     clock_text = local_time.strftime("%I:%M %p").lstrip("0")
     description = (
