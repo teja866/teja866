@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title description" shape-rendering="crispEdges">
   <title id="title">Gnana Teja's Pixel Studio</title>
-  <desc id="description">A pixel-art coding room at 7:57 PM Asia/Kolkata, with a night sky outside the window.</desc>
+  <desc id="description">A pixel-art coding room at 8:07 PM Asia/Kolkata, with a night sky outside the window.</desc>
   <rect width="1000" height="520" fill="#11171d"/>
   <rect x="34" y="30" width="932" height="450" rx="14" fill="#1e2638"/>
   <rect x="34" y="30" width="932" height="450" rx="14" fill="none" stroke="#31394a" stroke-width="4"/>
@@ -34,8 +34,8 @@
   <text x="529" y="105" text-anchor="middle" fill="#20232b" font-family="monospace" font-size="24" font-weight="700" letter-spacing="1">B V B S N D S GNANA TEJA</text>
 
   <rect x="786" y="82" width="88" height="88" rx="44" fill="#f3e8d2" stroke="#11171d" stroke-width="6"/>
-  <path id="clock-minute-hand" d="M830 126V101" fill="none" stroke="#34323a" stroke-width="4" transform="rotate(342 830 126)"/>
-  <path id="clock-hour-hand" d="M830 126V108" fill="none" stroke="#34323a" stroke-width="5" transform="rotate(238.5 830 126)"/>
+  <path id="clock-minute-hand" d="M830 126V101" fill="none" stroke="#34323a" stroke-width="4" transform="rotate(42 830 126)"/>
+  <path id="clock-hour-hand" d="M830 126V108" fill="none" stroke="#34323a" stroke-width="5" transform="rotate(243.5 830 126)"/>
   <rect x="760" y="208" width="170" height="10" fill="#714c37"/>
   <g>
     <title id="book-language-1">JavaScript</title>
