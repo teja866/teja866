@@ -9,7 +9,7 @@
   <text id="stat-pull-requests" x="248" y="42" fill="#f3f6fb" font-family="monospace" font-size="31" font-weight="700">1</text>
   <text x="248" y="66" fill="#929ba6" font-family="monospace" font-size="16">PULL REQS</text>
 
-  <text id="stat-stars" x="466" y="42" fill="#f3f6fb" font-family="monospace" font-size="31" font-weight="700">0</text>
+  <text id="stat-stars" x="466" y="42" fill="#f3f6fb" font-family="monospace" font-size="31" font-weight="700">2</text>
   <text x="466" y="66" fill="#929ba6" font-family="monospace" font-size="16">STARS</text>
 
   <text id="stat-best-streak" x="684" y="42" fill="#f3f6fb" font-family="monospace" font-size="31" font-weight="700">8</text>

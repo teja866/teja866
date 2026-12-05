@@ -14,7 +14,7 @@
   <text x="134" y="50" fill="#f3f6fb" font-family="monospace" font-size="17" font-weight="700">SOAPROJECT</text>
   <text x="134" y="78" fill="#929ba6" font-family="sans-serif" font-size="14">CinePass movie ticket booking</text>
   <text x="134" y="101" fill="#929ba6" font-family="sans-serif" font-size="14">Real-time seat synchronization</text>
-  <text id="project-stars" x="134" y="162" fill="#26c65b" font-family="monospace" font-size="15">* 0</text>
+  <text id="project-stars" x="134" y="162" fill="#26c65b" font-family="monospace" font-size="15">* 1</text>
   <rect x="347" y="144" width="18" height="18" fill="#f1e05a"/>
   <text id="project-language-badge" x="350" y="158" fill="#222" font-family="sans-serif" font-size="12" font-weight="700">JS</text>
   <text id="project-language" x="374" y="158" fill="#929ba6" font-family="monospace" font-size="12">JavaScript</text>
