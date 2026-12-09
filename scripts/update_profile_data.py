@@ -21,6 +21,20 @@ API_URL = "https://api.github.com"
 GRAPHQL_QUERY = """
 query($login: String!) {
   user(login: $login) {
+    pinnedItems(first: 6, types: REPOSITORY) {
+      nodes {
+        ... on Repository {
+          name
+          url
+          description
+          stargazerCount
+          isPrivate
+          primaryLanguage {
+            name
+          }
+        }
+      }
+    }
     contributionsCollection {
       totalCommitContributions
       totalPullRequestContributions
@@ -75,7 +89,7 @@ def api_json(url: str, payload: dict | None = None) -> dict | list:
         raise RuntimeError(f"GitHub API request failed for {url}: {error}") from error
 
 
-def fetch_profile_data() -> tuple[dict, list[dict], dict, list[str]]:
+def fetch_profile_data() -> tuple[dict, list[dict], dict, list[str], list[dict]]:
     profile = api_json(f"{API_URL}/users/{USERNAME}")
     repos = api_json(f"{API_URL}/users/{USERNAME}/repos?per_page=100&sort=updated")
     if not isinstance(profile, dict) or not isinstance(repos, list):
@@ -92,6 +106,11 @@ def fetch_profile_data() -> tuple[dict, list[dict], dict, list[str]]:
     if not user:
         raise RuntimeError(f"GitHub returned no contribution data for {USERNAME}.")
     contributions = user["contributionsCollection"]
+    pinned_repos = [
+        repo
+        for repo in user["pinnedItems"]["nodes"]
+        if repo and not repo["isPrivate"]
+    ]
 
     recent_commits: list[tuple[str, str, str]] = []
     active_repos = sorted(
@@ -124,7 +143,7 @@ def fetch_profile_data() -> tuple[dict, list[dict], dict, list[str]]:
     ]
     while len(messages) < 4:
         messages.append("No recent commits")
-    return profile, repos, contributions, messages
+    return profile, repos, contributions, messages, pinned_repos
 
 
 def replace_text(svg: str, element_id: str, text: str) -> str:
@@ -167,6 +186,50 @@ def replace_activity_grid(svg: str, weeks: list[dict]) -> str:
     return updated
 
 
+def update_pinned_projects(pinned_repos: list[dict]) -> None:
+    start_marker = "<!-- pinned-projects:start -->"
+    end_marker = "<!-- pinned-projects:end -->"
+    rows = []
+
+    for index in range(0, len(pinned_repos), 2):
+        cells = []
+        for repo in pinned_repos[index:index + 2]:
+            name = html.escape(repo["name"])
+            url = html.escape(repo["url"], quote=True)
+            description = repo.get("description")
+            language = (repo.get("primaryLanguage") or {}).get("name") or "Code"
+            metadata = html.escape(
+                f'{language} · ★ {int(repo["stargazerCount"])}'
+            )
+            card = (
+                f'      <a href="{url}"><strong>{name}</strong></a>'
+            )
+            if description:
+                card += f"<br>{html.escape(description)}"
+            card += f"<br><sub>{metadata}</sub>"
+            cells.append(
+                f'    <td width="50%" valign="top">\n{card}\n    </td>'
+            )
+        rows.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
+
+    content = (
+        "<table>\n" + "\n".join(rows) + "\n</table>"
+        if rows
+        else "No public repositories are currently pinned."
+    )
+    section = f"{start_marker}\n{content}\n{end_marker}"
+    readme_path = ROOT / "README.md"
+    readme = readme_path.read_text(encoding="utf-8")
+    pattern = re.compile(
+        re.escape(start_marker) + r".*?" + re.escape(end_marker),
+        re.DOTALL,
+    )
+    updated, count = pattern.subn(lambda _: section, readme, count=1)
+    if count != 1:
+        raise ValueError("Could not locate the pinned-project markers in README.md")
+    readme_path.write_text(updated, encoding="utf-8")
+
+
 def streaks(weeks: list[dict], today: date) -> tuple[int, int]:
     days = [day for week in weeks for day in week["contributionDays"]]
     best = run = 0
@@ -189,7 +252,13 @@ def streaks(weeks: list[dict], today: date) -> tuple[int, int]:
     return current, best
 
 
-def update_assets(profile: dict, repos: list[dict], contributions: dict, messages: list[str]) -> None:
+def update_assets(
+    profile: dict,
+    repos: list[dict],
+    contributions: dict,
+    messages: list[str],
+    pinned_repos: list[dict],
+) -> None:
     repo_by_name = {repo["name"]: repo for repo in repos}
     for required_repo in ("SOAPROJECT", USERNAME):
         if required_repo not in repo_by_name:
@@ -266,16 +335,18 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
         room = replace_text(room, f"monitor-commit-{index}", message)
         room = replace_text(room, f"monitor-commit-{index}-loop", message)
     room_path.write_text(room, encoding="utf-8")
+    update_pinned_projects(pinned_repos)
 
 
 def main() -> None:
-    profile, repos, contributions, messages = fetch_profile_data()
-    update_assets(profile, repos, contributions, messages)
+    profile, repos, contributions, messages, pinned_repos = fetch_profile_data()
+    update_assets(profile, repos, contributions, messages, pinned_repos)
     print(
         "Updated profile data: "
         f"{contributions['totalCommitContributions']} commits, "
         f"{contributions['totalPullRequestContributions']} pull requests, "
-        f"{contributions['contributionCalendar']['totalContributions']} contributions."
+        f"{contributions['contributionCalendar']['totalContributions']} contributions, "
+        f"{len(pinned_repos)} pinned projects."
     )
 
 
