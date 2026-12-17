@@ -31,6 +31,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Embed the snake GIF in the profile activity card
+        run: python3 scripts/embed_activity_gif.py
+
       - name: Deploy to Output Branch
         uses: peaceiris/actions-gh-pages@v3
         with:
