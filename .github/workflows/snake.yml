@@ -31,23 +31,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Prepare generated output directory
+      - name: Embed the snake GIF in the profile activity card
         run: |
           sudo chown -R "$(id -u):$(id -g)" dist
-
-      - name: Install ffmpeg
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes ffmpeg
-
-      - name: Crop the latest 28 weeks and enlarge the heatmap
-        run: |
-          ffmpeg -y -ss 12.25 -i dist/ocean.gif \
-            -vf "crop=448:128:416:16,scale=465:112:flags=neighbor" \
-            -loop 0 dist/ocean-activity.gif
-
-      - name: Embed the snake GIF in the profile activity card
-        run: python3 scripts/embed_activity_gif.py
+          python3 scripts/embed_activity_gif.py
 
       - name: Deploy to Output Branch
         uses: peaceiris/actions-gh-pages@v3
