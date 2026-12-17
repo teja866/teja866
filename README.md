@@ -41,4 +41,4 @@ The monitor rotates through recent commits and project previews. The bookshelf l
   </tr>
 </table>
 
-<img src="./profile-activity.svg" alt="Contribution activity over the last 28 weeks, with automatically updated current and best streaks." width="100%">
+<img src="./profile-activity.svg" alt="An animated snake eats contributions across the last 28 weeks, alongside automatically updated current and best streaks." width="100%">
