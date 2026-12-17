@@ -22,8 +22,20 @@ The monitor rotates through recent commits and project previews. The bookshelf l
       </a>
     </td>
     <td width="50%">
-      <a href="https://github.com/teja866/teja866">
-        <img src="./project-profile.svg" alt="Open the teja866 GitHub profile repository" width="100%">
+      <a href="https://github.com/teja866/coding-solutions">
+        <img src="./project-coding-solutions.svg" alt="Open coding-solutions" width="100%">
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="https://github.com/teja866/codeforces">
+        <img src="./project-codeforces.svg" alt="Open Codeforces solutions" width="100%">
+      </a>
+    </td>
+    <td width="50%">
+      <a href="https://github.com/teja866/TRIOCINEMAS">
+        <img src="./project-triocinemas.svg" alt="Open TRIOCINEMAS" width="100%">
       </a>
     </td>
   </tr>

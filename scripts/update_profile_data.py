@@ -191,7 +191,13 @@ def streaks(weeks: list[dict], today: date) -> tuple[int, int]:
 
 def update_assets(profile: dict, repos: list[dict], contributions: dict, messages: list[str]) -> None:
     repo_by_name = {repo["name"]: repo for repo in repos}
-    for required_repo in ("SOAPROJECT", USERNAME):
+    featured_repos = (
+        ("SOAPROJECT", "project-soaproject.svg"),
+        ("coding-solutions", "project-coding-solutions.svg"),
+        ("codeforces", "project-codeforces.svg"),
+        ("TRIOCINEMAS", "project-triocinemas.svg"),
+    )
+    for required_repo, _ in featured_repos:
         if required_repo not in repo_by_name:
             raise RuntimeError(f"Required public project repository {required_repo} is missing.")
 
@@ -234,21 +240,16 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
         activity = replace_text(activity, element_id, value)
     activity_path.write_text(activity, encoding="utf-8")
 
-    project_repo = repo_by_name["SOAPROJECT"]
-    language = project_repo.get("language") or "Code"
-    badge = LANGUAGE_BADGES.get(language, language[:2].upper())
-    project_path = ROOT / "project-soaproject.svg"
-    project = project_path.read_text(encoding="utf-8")
-    project = replace_text(project, "project-stars", f'* {int(project_repo["stargazers_count"])}')
-    project = replace_text(project, "project-language-badge", badge)
-    project = replace_text(project, "project-language", language)
-    project_path.write_text(project, encoding="utf-8")
-
-    profile_repo = repo_by_name[USERNAME]
-    profile_card_path = ROOT / "project-profile.svg"
-    profile_card = profile_card_path.read_text(encoding="utf-8")
-    profile_card = replace_text(profile_card, "project-stars", f'* {int(profile_repo["stargazers_count"])}')
-    profile_card_path.write_text(profile_card, encoding="utf-8")
+    for repo_name, card_name in featured_repos:
+        project_repo = repo_by_name[repo_name]
+        language = project_repo.get("language") or "Code"
+        badge = LANGUAGE_BADGES.get(language, language[:2].upper())
+        project_path = ROOT / card_name
+        project = project_path.read_text(encoding="utf-8")
+        project = replace_text(project, "project-stars", f'* {int(project_repo["stargazers_count"])}')
+        project = replace_text(project, "project-language-badge", badge)
+        project = replace_text(project, "project-language", language)
+        project_path.write_text(project, encoding="utf-8")
 
     room_path = ROOT / "pixel-studio.svg"
     room = room_path.read_text(encoding="utf-8")
