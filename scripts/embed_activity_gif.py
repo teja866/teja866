@@ -18,10 +18,10 @@ def main() -> None:
     svg = source.read_text(encoding="utf-8")
     gif_data = base64.b64encode(gif.read_bytes()).decode("ascii")
     image = (
-        '  <image x="30" y="88" width="465" height="112" '
-        'preserveAspectRatio="none" '
-        f'href="data:image/gif;base64,{gif_data}">'
-        '<title>Animated GitHub contribution snake</title></image>\n'
+        '  <svg x="30" y="88" width="465" height="112" '
+        'viewBox="416 16 448 128" preserveAspectRatio="none" overflow="hidden">'
+        f'<image width="880" height="206" href="data:image/gif;base64,{gif_data}">'
+        '<title>Animated GitHub contribution snake</title></image></svg>\n'
     )
     pattern = re.compile(
         r'  <rect x="30" y="88".*?(?=  <text x="510" y="99")',
