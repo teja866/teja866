@@ -38,13 +38,6 @@ query($login: String!) {
 }
 """
 COLORS = ("#1b222c", "#0e4429", "#006d32", "#26a641", "#39d353")
-ACTIVITY_GRID_COLUMNS = 28
-ACTIVITY_GRID_ROWS = 7
-ACTIVITY_GRID_X = 30
-ACTIVITY_GRID_Y = 88
-ACTIVITY_CELL_STEP = 14
-ACTIVITY_SNAKE_DURATION = 69.9
-ACTIVITY_SNAKE_STEP_DURATION = 0.3
 LANGUAGE_BADGES = {
     "JavaScript": "JS",
     "TypeScript": "TS",
@@ -153,78 +146,22 @@ def replace_text(svg: str, element_id: str, text: str) -> str:
     return updated
 
 
-def activity_snake_markup() -> str:
-    first_x = ACTIVITY_GRID_X + 5.5
-    last_x = ACTIVITY_GRID_X + (ACTIVITY_GRID_COLUMNS - 1) * ACTIVITY_CELL_STEP + 5.5
-    first_y = ACTIVITY_GRID_Y + 5.5
-    path = [f"M {first_x} {first_y}"]
-    for row in range(ACTIVITY_GRID_ROWS):
-        x = last_x if row % 2 == 0 else first_x
-        path.append(f"H {x}")
-        if row < ACTIVITY_GRID_ROWS - 1:
-            path.append(f"V {first_y + (row + 1) * ACTIVITY_CELL_STEP}")
-    path.extend(
-        (
-            f"H {last_x + ACTIVITY_CELL_STEP}",
-            f"V {first_y - ACTIVITY_CELL_STEP}",
-            f"H {first_x - ACTIVITY_CELL_STEP}",
-            f"V {first_y}",
-            f"H {first_x}",
-        )
-    )
-    motion_path = " ".join(path)
-    segments = (
-        ("#087f3b", 3),
-        ("#16a34a", 2),
-        ("#26c65b", 1),
-        ("#a3ffb5", 0),
-    )
-    markup = [
-        '  <g id="activity-snake" aria-label="A snake eating contribution streaks" '
-        'pointer-events="none">'
-    ]
-    for color, lag in segments:
-        begin = f' begin="-{lag * ACTIVITY_SNAKE_STEP_DURATION:.1f}s"' if lag else ""
-        markup.append(
-            f'    <rect x="-4.5" y="-4.5" width="9" height="9" rx="2" fill="{color}">'
-            f'<animateMotion path="{motion_path}" dur="{ACTIVITY_SNAKE_DURATION}s" '
-            f'repeatCount="indefinite"{begin}/></rect>'
-        )
-    markup.append("  </g>")
-    return "\n".join(markup)
-
-
 def replace_activity_grid(svg: str, weeks: list[dict]) -> str:
     cells = []
-    for column, week in enumerate(weeks[-ACTIVITY_GRID_COLUMNS:]):
+    for column, week in enumerate(weeks[-28:]):
         for row, day in enumerate(week["contributionDays"]):
             count = int(day["contributionCount"])
             level = 0 if count == 0 else 1 if count < 4 else 2 if count < 8 else 3 if count < 16 else 4
-            x = ACTIVITY_GRID_X + column * ACTIVITY_CELL_STEP
-            y = ACTIVITY_GRID_Y + row * ACTIVITY_CELL_STEP
+            x = 30 + column * 14
+            y = 88 + row * 14
             title = html.escape(f'{day["date"]}: {count} contributions')
             cells.append(
                 f'<rect x="{x}" y="{y}" width="11" height="11" rx="1" '
                 f'fill="{COLORS[level]}"><title>{title}</title></rect>'
             )
-            if count:
-                snake_step = row * ACTIVITY_GRID_COLUMNS + (
-                    column if row % 2 == 0 else ACTIVITY_GRID_COLUMNS - 1 - column
-                )
-                delay = snake_step * ACTIVITY_SNAKE_STEP_DURATION
-                food_title = html.escape(f'{day["date"]}: contribution streak food')
-                cells.append(
-                    f'<rect x="{x + 4}" y="{y + 4}" width="3" height="3" '
-                    f'fill="#ffd166" transform="rotate(45 {x + 5.5} {y + 5.5})">'
-                    f'<title>{food_title}</title>'
-                    f'<animate attributeName="opacity" values="1;0;0" '
-                    f'keyTimes="0;0.01;1" dur="{ACTIVITY_SNAKE_DURATION}s" '
-                    f'begin="{delay:.1f}s" repeatCount="indefinite"/></rect>'
-                )
 
     pattern = re.compile(r'  <rect x="30" y="88".*?(?=  <text x="510" y="99")', re.DOTALL)
-    grid_and_snake = "  " + "".join(cells) + "\n" + activity_snake_markup() + "\n"
-    updated, count = pattern.subn(lambda _: grid_and_snake, svg, count=1)
+    updated, count = pattern.subn("  " + "".join(cells) + "\n", svg, count=1)
     if count != 1:
         raise ValueError("Could not locate the contribution grid in profile-activity.svg")
     return updated
@@ -295,13 +232,20 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
     activity_path = ROOT / "profile-activity.svg"
     activity = activity_path.read_text(encoding="utf-8")
     activity = replace_activity_grid(activity, weeks)
-    for element_id, value in (
+    activity_values = (
         ("activity-current-streak", f"{current_streak} day" + ("" if current_streak == 1 else "s")),
         ("activity-best-streak", f"{best_streak} day" + ("" if best_streak == 1 else "s")),
         ("activity-total", str(int(calendar["totalContributions"]))),
-    ):
+    )
+    for element_id, value in activity_values:
         activity = replace_text(activity, element_id, value)
     activity_path.write_text(activity, encoding="utf-8")
+
+    activity_stats_path = ROOT / "profile-activity-stats.svg"
+    activity_stats = activity_stats_path.read_text(encoding="utf-8")
+    for element_id, value in activity_values:
+        activity_stats = replace_text(activity_stats, element_id, value)
+    activity_stats_path.write_text(activity_stats, encoding="utf-8")
 
     for repo_name, card_name in featured_repos:
         project_repo = repo_by_name[repo_name]

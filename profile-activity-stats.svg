@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="260" viewBox="0 0 300 260" role="img" aria-labelledby="title description">
+  <title id="title">Contribution activity statistics</title>
+  <desc id="description">Current streak, best streak, and yearly contribution total update automatically.</desc>
+  <rect x="1" y="1" width="298" height="258" rx="14" fill="#151a22" stroke="#28303a" stroke-width="2"/>
+
+  <text x="24" y="48" fill="#929ba6" font-family="monospace" font-size="11" letter-spacing="1">CURRENT STREAK</text>
+  <text id="activity-current-streak" x="24" y="75" fill="#f3f6fb" font-family="sans-serif" font-size="21" font-weight="700">1 day</text>
+
+  <text x="24" y="119" fill="#929ba6" font-family="monospace" font-size="11" letter-spacing="1">BEST STREAK</text>
+  <text id="activity-best-streak" x="24" y="146" fill="#f3f6fb" font-family="sans-serif" font-size="21" font-weight="700">8 days</text>
+
+  <text x="24" y="190" fill="#929ba6" font-family="monospace" font-size="11" letter-spacing="1">THIS YEAR</text>
+  <text id="activity-total" x="24" y="217" fill="#f3f6fb" font-family="sans-serif" font-size="21" font-weight="700">635</text>
+</svg>

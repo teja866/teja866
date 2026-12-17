@@ -41,4 +41,13 @@ The monitor rotates through recent commits and project previews. The bookshelf l
   </tr>
 </table>
 
-<img src="./profile-activity.svg" alt="An animated snake eats contributions across the last 28 weeks, alongside automatically updated current and best streaks." width="100%">
+<table>
+  <tr>
+    <td width="68%" valign="middle">
+      <img src="https://raw.githubusercontent.com/teja866/teja866/output/ocean.gif" alt="A snake eats GitHub contributions using the profile's existing green palette." width="100%">
+    </td>
+    <td width="32%">
+      <img src="./profile-activity-stats.svg" alt="Automatically updated current streak, best streak, and yearly contribution total." width="100%">
+    </td>
+  </tr>
+</table>
