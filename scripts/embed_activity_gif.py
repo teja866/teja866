@@ -32,7 +32,9 @@ def main() -> None:
         raise ValueError("Could not locate the contribution grid in profile-activity.svg")
 
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(updated, encoding="utf-8")
+    temporary_output = output.with_name(f".{output.name}.tmp")
+    temporary_output.write_text(updated, encoding="utf-8")
+    temporary_output.replace(output)
 
 
 if __name__ == "__main__":
