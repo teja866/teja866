@@ -35,6 +35,11 @@ jobs:
         run: |
           sudo chown -R "$(id -u):$(id -g)" dist
 
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+
       - name: Crop the latest 28 weeks and enlarge the heatmap
         run: |
           ffmpeg -y -ss 12.25 -i dist/ocean.gif \
