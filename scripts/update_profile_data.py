@@ -214,9 +214,9 @@ def replace_attribute(svg: str, element_id: str, attribute: str, value: str) -> 
     return svg[: match.start()] + updated_tag + svg[match.end() :]
 
 
-def replace_about_image_cache_key(markdown: str, version: str) -> str:
+def replace_svg_image_cache_key(markdown: str, filename: str, version: str) -> str:
     pattern = re.compile(
-        r'(?P<source><img\b[^>]*?\bsrc="\./profile-about\.svg)'
+        rf'(?P<source><img\b[^>]*?\bsrc="\./{re.escape(filename)})'
         r'(?:\?v=[^"]*)?(?P<quote>")'
     )
     updated, count = pattern.subn(
@@ -225,7 +225,7 @@ def replace_about_image_cache_key(markdown: str, version: str) -> str:
         count=1,
     )
     if count != 1:
-        raise ValueError("Could not update the About image URL in README.md")
+        raise ValueError(f"Could not update the {filename} image URL in README.md")
     return updated
 
 
@@ -353,17 +353,18 @@ def update_assets(
         raise RuntimeError("GitHub returned an invalid profile avatar URL.")
     avatar_data = avatar_data_uri(avatar_url)
     about = replace_attribute(about, "profile-avatar", "href", avatar_data)
-    readme_path = ROOT / "README.md"
-    readme = readme_path.read_text(encoding="utf-8")
-    avatar_version = hashlib.sha256(avatar_data.encode("ascii")).hexdigest()[:12]
-    readme = replace_about_image_cache_key(readme, avatar_version)
-    readme_path.write_text(readme, encoding="utf-8")
     about = replace_text(
         about,
         "profile-metrics",
         f"{followers} followers  ·  {public_repos} repositories  ·  {stars} stars",
     )
     about_path.write_text(about, encoding="utf-8")
+    about_version = hashlib.sha256(about.encode("utf-8")).hexdigest()[:12]
+    readme_path = ROOT / "README.md"
+    readme = readme_path.read_text(encoding="utf-8")
+    readme = replace_svg_image_cache_key(
+        readme, "profile-about.svg", about_version
+    )
 
     stats_path = ROOT / "profile-stats.svg"
     stats = stats_path.read_text(encoding="utf-8")
@@ -375,6 +376,10 @@ def update_assets(
     ):
         stats = replace_text(stats, element_id, value)
     stats_path.write_text(stats, encoding="utf-8")
+    stats_version = hashlib.sha256(stats.encode("utf-8")).hexdigest()[:12]
+    readme = replace_svg_image_cache_key(
+        readme, "profile-stats.svg", stats_version
+    )
 
     activity_path = ROOT / "profile-activity.svg"
     activity = activity_path.read_text(encoding="utf-8")
@@ -391,9 +396,7 @@ def update_assets(
         activity = replace_text(activity, element_id, value)
     activity_path.write_text(activity, encoding="utf-8")
     activity_version = hashlib.sha256(activity.encode("utf-8")).hexdigest()[:12]
-    readme = readme_path.read_text(encoding="utf-8")
     readme = replace_activity_image_cache_key(readme, activity_version)
-    readme_path.write_text(readme, encoding="utf-8")
 
     activity_stats_path = ROOT / "profile-activity-stats.svg"
     if activity_stats_path.exists():
@@ -412,6 +415,8 @@ def update_assets(
         project = replace_text(project, "project-language-badge", badge)
         project = replace_text(project, "project-language", language)
         project_path.write_text(project, encoding="utf-8")
+        project_version = hashlib.sha256(project.encode("utf-8")).hexdigest()[:12]
+        readme = replace_svg_image_cache_key(readme, card_name, project_version)
 
     room_path = ROOT / "pixel-studio.svg"
     room = room_path.read_text(encoding="utf-8")
@@ -432,6 +437,8 @@ def update_assets(
         room = replace_text(room, f"monitor-commit-{index}", message)
         room = replace_text(room, f"monitor-commit-{index}-loop", message)
     room_path.write_text(room, encoding="utf-8")
+
+    readme_path.write_text(readme, encoding="utf-8")
 
 
 def main() -> None:
