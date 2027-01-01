@@ -11,6 +11,7 @@ from unittest.mock import patch
 from scripts.update_profile_room import (
     fetch_weather,
     render_room,
+    replace_activity_image_cache_key,
     replace_room_image_cache_key,
     weather_layers,
 )
@@ -142,6 +143,18 @@ class WeatherRequestTests(unittest.TestCase):
         self.assertEqual(
             replace_room_image_cache_key(markdown, "new"),
             '<img src="./pixel-studio.svg?v=new" alt="Room">',
+        )
+
+    def test_cache_key_refreshes_the_published_snake_card(self) -> None:
+        markdown = (
+            '<img src="https://raw.githubusercontent.com/teja866/teja866/'
+            'output/profile-activity.svg?v=old" alt="Activity">'
+        )
+
+        self.assertEqual(
+            replace_activity_image_cache_key(markdown, "202701011500"),
+            '<img src="https://raw.githubusercontent.com/teja866/teja866/'
+            'output/profile-activity.svg?v=202701011500" alt="Activity">',
         )
 
 

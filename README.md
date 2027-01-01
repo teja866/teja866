@@ -41,4 +41,4 @@ The monitor scrolls through recent commits only. The bookshelf turns my most-use
   </tr>
 </table>
 
-<img src="./profile-activity.svg?v=369e38c5239a" alt="Contribution activity heat map with current and best streaks." width="100%">
+<img src="https://raw.githubusercontent.com/teja866/teja866/output/profile-activity.svg?v=update-on-refresh" alt="Animated GitHub contribution heat map with a snake and current streak statistics." width="100%">
