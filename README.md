@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./pixel-studio.svg?v=db3fe5b617c3" alt="Pixel-art coding room with a live IST clock, Guntur weather, recent commits, and language books." width="100%">
+<img src="./pixel-studio.svg?v=cd4ff780d137" alt="Pixel-art coding room with a live IST clock, Guntur weather, recent commits, and language books." width="100%">
 
 </div>
 
@@ -10,7 +10,7 @@ The monitor scrolls through recent commits only. The bookshelf turns my most-use
 
 <img src="./profile-about.svg?v=2cf2bdbf972a" alt="About: B V B S N D S Gnana Teja, Computer Science Engineering student at K L University, working on coding-solutions. Profile totals update automatically." width="100%">
 
-<img src="./profile-stats.svg?v=1f9a59a37aaf" alt="Automatically updated commits, pull requests, stars, and contribution streak." width="100%">
+<img src="./profile-stats.svg?v=91c02a8e27f1" alt="Automatically updated commits, pull requests, stars, and contribution streak." width="100%">
 
 <img src="./profile-projects.svg" alt="Projects" width="100%">
 
@@ -41,4 +41,4 @@ The monitor scrolls through recent commits only. The bookshelf turns my most-use
   </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/teja866/teja866/output/profile-activity.svg?v=202701012042" alt="Animated GitHub contribution heat map with a snake and current streak statistics." width="100%">
+<img src="https://raw.githubusercontent.com/teja866/teja866/output/profile-activity.svg?v=202701012045" alt="Animated GitHub contribution heat map with a snake and current streak statistics." width="100%">
