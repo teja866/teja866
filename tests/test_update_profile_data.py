@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from scripts.update_profile_data import (
     language_book_style,
     replace_activity_image_cache_key,
+    replace_svg_image_cache_key,
     streaks,
 )
 
@@ -39,6 +40,29 @@ class StreakTests(unittest.TestCase):
 
 
 class ActivityImageCacheTests(unittest.TestCase):
+    def test_cache_key_tracks_a_dynamic_profile_stats_svg(self) -> None:
+        markdown = '<img src="./profile-stats.svg" alt="Stats" width="100%">'
+
+        self.assertEqual(
+            replace_svg_image_cache_key(markdown, "profile-stats.svg", "new"),
+            '<img src="./profile-stats.svg?v=new" alt="Stats" width="100%">',
+        )
+
+    def test_cache_key_updates_existing_about_and_project_versions(self) -> None:
+        markdown = (
+            '<img src="./profile-about.svg?v=old" alt="About">'
+            '<img src="./project-soaproject.svg" alt="Project">'
+        )
+        about = replace_svg_image_cache_key(markdown, "profile-about.svg", "about2")
+
+        self.assertIn('src="./profile-about.svg?v=about2"', about)
+        self.assertIn(
+            'src="./project-soaproject.svg?v=project2"',
+            replace_svg_image_cache_key(
+                about, "project-soaproject.svg", "project2"
+            ),
+        )
+
     def test_cache_key_tracks_the_refreshed_activity_svg(self) -> None:
         markdown = (
             '<img src="./profile-activity.svg?v=old" alt="Activity" width="100%">'
