@@ -202,6 +202,21 @@ def replace_about_image_cache_key(markdown: str, version: str) -> str:
     return updated
 
 
+def replace_activity_image_cache_key(markdown: str, version: str) -> str:
+    pattern = re.compile(
+        r'(?P<source><img\b[^>]*?\bsrc="\./profile-activity\.svg)'
+        r'(?:\?v=[^"]*)?(?P<quote>")'
+    )
+    updated, count = pattern.subn(
+        lambda match: f'{match.group("source")}?v={version}{match.group("quote")}',
+        markdown,
+        count=1,
+    )
+    if count != 1:
+        raise ValueError("Could not update the activity image URL in README.md")
+    return updated
+
+
 def avatar_data_uri(url: str) -> str:
     request = Request(
         url,
@@ -346,6 +361,10 @@ def update_assets(
     for element_id, value in activity_values:
         activity = replace_text(activity, element_id, value)
     activity_path.write_text(activity, encoding="utf-8")
+    activity_version = hashlib.sha256(activity.encode("utf-8")).hexdigest()[:12]
+    readme = readme_path.read_text(encoding="utf-8")
+    readme = replace_activity_image_cache_key(readme, activity_version)
+    readme_path.write_text(readme, encoding="utf-8")
 
     activity_stats_path = ROOT / "profile-activity-stats.svg"
     if activity_stats_path.exists():

@@ -41,4 +41,4 @@ The monitor rotates through recent commits and project previews. The bookshelf l
   </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/teja866/teja866/output/profile-activity.svg" alt="Animated contribution activity with current and best streaks." width="100%">
+<img src="./profile-activity.svg?v=update-on-refresh" alt="Contribution activity heat map with current and best streaks." width="100%">

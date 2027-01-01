@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, timedelta
 
-from scripts.update_profile_data import streaks
+from scripts.update_profile_data import replace_activity_image_cache_key, streaks
 
 
 def contribution_days(start: date, counts: list[int]) -> list[dict]:
@@ -32,6 +32,18 @@ class StreakTests(unittest.TestCase):
         days = contribution_days(today - timedelta(days=4), [1, 1, 0, 1, 1])
 
         self.assertEqual(streaks([{"contributionDays": days}], today), (2, 2))
+
+
+class ActivityImageCacheTests(unittest.TestCase):
+    def test_cache_key_tracks_the_refreshed_activity_svg(self) -> None:
+        markdown = (
+            '<img src="./profile-activity.svg?v=old" alt="Activity" width="100%">'
+        )
+
+        self.assertEqual(
+            replace_activity_image_cache_key(markdown, "new"),
+            '<img src="./profile-activity.svg?v=new" alt="Activity" width="100%">',
+        )
 
 
 if __name__ == "__main__":
