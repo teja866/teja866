@@ -174,6 +174,36 @@ def replace_room_image_cache_key(markdown: str, version: str) -> str:
     return updated
 
 
+def replace_activity_image_cache_key(markdown: str, version: str) -> str:
+    pattern = re.compile(
+        r'(?P<source><img\b[^>]*?\bsrc="'
+        r'(?:\./|https://raw\.githubusercontent\.com/teja866/teja866/output/)'
+        r'profile-activity\.svg)'
+        r'(?:\?v=[^"]*)?(?P<quote>")'
+    )
+    updated, count = pattern.subn(
+        lambda match: f'{match.group("source")}?v={version}{match.group("quote")}',
+        markdown,
+        count=1,
+    )
+    if count != 1:
+        raise ValueError("Could not update the activity image URL in README.md")
+    return updated
+
+
+def minute_steps(start_angle: float, minutes_per_cycle: int) -> tuple[str, str]:
+    degrees_per_minute = 360 / minutes_per_cycle
+    values = ";".join(
+        f"{start_angle + step * degrees_per_minute:.1f} 830 126"
+        for step in range(minutes_per_cycle + 1)
+    )
+    key_times = ";".join(
+        f"{step / minutes_per_cycle:.9f}"
+        for step in range(minutes_per_cycle + 1)
+    )
+    return values, key_times
+
+
 def render_room(svg: str, now: datetime, weather: dict) -> str:
     local_time = now.astimezone(TIMEZONE)
     is_day = bool(int(weather["is_day"]))
@@ -202,6 +232,8 @@ def render_room(svg: str, now: datetime, weather: dict) -> str:
     hour_angle = elapsed_hour_seconds / 120
     minute_text = f"{minute_angle:.1f}"
     hour_text = f"{hour_angle:.1f}"
+    minute_values, minute_key_times = minute_steps(minute_angle, 60)
+    hour_values, hour_key_times = minute_steps(hour_angle, 720)
     svg = set_attribute(
         svg, "clock-hour-hand", "transform", f"rotate({hour_text} 830 126)"
     )
@@ -211,27 +243,21 @@ def render_room(svg: str, now: datetime, weather: dict) -> str:
     svg = set_attribute(
         svg,
         "clock-hour-sweep",
-        "from",
-        f"{hour_text} 830 126",
-    )
-    svg = set_attribute(
-        svg,
-        "clock-hour-sweep",
-        "to",
-        f"{hour_angle + 360:.1f} 830 126",
+        "values",
+        hour_values,
     )
     svg = set_attribute(
         svg,
         "clock-minute-sweep",
-        "from",
-        f"{minute_text} 830 126",
+        "values",
+        minute_values,
     )
-    svg = set_attribute(
-        svg,
-        "clock-minute-sweep",
-        "to",
-        f"{minute_angle + 360:.1f} 830 126",
-    )
+    svg = set_attribute(svg, "clock-hour-sweep", "keyTimes", hour_key_times)
+    svg = set_attribute(svg, "clock-hour-sweep", "calcMode", "discrete")
+    svg = set_attribute(svg, "clock-hour-sweep", "dur", "43200s")
+    svg = set_attribute(svg, "clock-minute-sweep", "keyTimes", minute_key_times)
+    svg = set_attribute(svg, "clock-minute-sweep", "calcMode", "discrete")
+    svg = set_attribute(svg, "clock-minute-sweep", "dur", "3600s")
 
     clock_text = local_time.strftime("%I:%M %p").lstrip("0")
     svg = replace_text(svg, "clock-time", f"{clock_text} IST")
@@ -256,12 +282,16 @@ def render_room(svg: str, now: datetime, weather: dict) -> str:
 
 def main() -> None:
     source = SVG_PATH.read_text(encoding="utf-8")
-    updated = render_room(source, datetime.now(TIMEZONE), fetch_weather())
+    now = datetime.now(TIMEZONE)
+    updated = render_room(source, now, fetch_weather())
     changed = updated != source
     if changed:
         SVG_PATH.write_text(updated, encoding="utf-8")
     version = hashlib.sha256(updated.encode("utf-8")).hexdigest()[:12]
     readme = README_PATH.read_text(encoding="utf-8")
+    readme = replace_activity_image_cache_key(
+        readme, now.strftime("%Y%m%d%H%M")
+    )
     updated_readme = replace_room_image_cache_key(readme, version)
     if updated_readme != readme:
         README_PATH.write_text(updated_readme, encoding="utf-8")

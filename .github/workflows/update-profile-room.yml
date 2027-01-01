@@ -2,7 +2,7 @@ name: Update Pixel Studio room
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   push:
     branches:
       - main

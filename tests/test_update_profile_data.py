@@ -49,6 +49,18 @@ class ActivityImageCacheTests(unittest.TestCase):
             '<img src="./profile-activity.svg?v=new" alt="Activity" width="100%">',
         )
 
+    def test_cache_key_supports_the_published_snake_card(self) -> None:
+        markdown = (
+            '<img src="https://raw.githubusercontent.com/teja866/teja866/'
+            'output/profile-activity.svg?v=old" alt="Activity">'
+        )
+
+        self.assertEqual(
+            replace_activity_image_cache_key(markdown, "new"),
+            '<img src="https://raw.githubusercontent.com/teja866/teja866/'
+            'output/profile-activity.svg?v=new" alt="Activity">',
+        )
+
 
 class BookStyleTests(unittest.TestCase):
     def test_common_languages_have_distinct_book_spine_styles(self) -> None:

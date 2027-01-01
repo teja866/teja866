@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="./pixel-studio.svg?v=7fac594ee447" alt="Pixel-art coding room with a live IST clock, Guntur weather, recent commits, and language books." width="100%">
+<img src="./pixel-studio.svg?v=07e63abd7968" alt="Pixel-art coding room with a live IST clock, Guntur weather, recent commits, and language books." width="100%">
 
 </div>
 
-The monitor scrolls through recent commits only. The bookshelf turns my most-used repository languages into labeled book spines. The window shows current Guntur weather from Open-Meteo; its scene refreshes every 15 minutes while the clock hands animate continuously in IST.
+The monitor scrolls through recent commits only. The bookshelf turns my most-used repository languages into labeled book spines. The window shows current Guntur weather from Open-Meteo and refreshes with the profile every five minutes. The analog clock hands tick once per minute in IST between refreshes.
 
 [GitHub](https://github.com/teja866)
 
@@ -41,4 +41,4 @@ The monitor scrolls through recent commits only. The bookshelf turns my most-use
   </tr>
 </table>
 
-<img src="./profile-activity.svg?v=c7b49ebbaccc" alt="Contribution activity heat map with current and best streaks." width="100%">
+<img src="https://raw.githubusercontent.com/teja866/teja866/output/profile-activity.svg?v=202701012035" alt="Animated GitHub contribution heat map with a snake and current streak statistics." width="100%">

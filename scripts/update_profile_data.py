@@ -231,7 +231,9 @@ def replace_about_image_cache_key(markdown: str, version: str) -> str:
 
 def replace_activity_image_cache_key(markdown: str, version: str) -> str:
     pattern = re.compile(
-        r'(?P<source><img\b[^>]*?\bsrc="\./profile-activity\.svg)'
+        r'(?P<source><img\b[^>]*?\bsrc="'
+        r'(?:\./|https://raw\.githubusercontent\.com/teja866/teja866/output/)'
+        r'profile-activity\.svg)'
         r'(?:\?v=[^"]*)?(?P<quote>")'
     )
     updated, count = pattern.subn(

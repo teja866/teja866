@@ -6,7 +6,7 @@
   <text id="stat-commits" x="28" y="42" fill="#f3f6fb" font-family="monospace" font-size="31" font-weight="700">7</text>
   <text x="28" y="66" fill="#929ba6" font-family="monospace" font-size="16">COMMITS</text>
 
-  <text id="stat-pull-requests" x="248" y="42" fill="#f3f6fb" font-family="monospace" font-size="31" font-weight="700">2</text>
+  <text id="stat-pull-requests" x="248" y="42" fill="#f3f6fb" font-family="monospace" font-size="31" font-weight="700">3</text>
   <text x="248" y="66" fill="#929ba6" font-family="monospace" font-size="16">PULL REQS</text>
 
   <text id="stat-stars" x="466" y="42" fill="#f3f6fb" font-family="monospace" font-size="31" font-weight="700">2</text>
