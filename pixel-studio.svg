@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title description" shape-rendering="crispEdges">
   <title id="title">Gnana Teja's Pixel Studio</title>
-  <desc id="description">A pixel-art coding room at 8:13 PM IST. Guntur weather: mainly clear, 26 C, wind 8 km/h.</desc>
+  <desc id="description">A pixel-art coding room at 8:18 PM IST. Guntur weather: clear, 26 C, wind 7 km/h.</desc>
   <rect width="1000" height="520" fill="#11171d"/>
   <rect x="34" y="30" width="932" height="450" rx="14" fill="#1e2638"/>
   <rect x="34" y="30" width="932" height="450" rx="14" fill="none" stroke="#31394a" stroke-width="4"/>
 
   <rect x="70" y="76" width="220" height="160" fill="#111925"/>
   <g id="window-scene">
-    <title id="window-weather-summary">Guntur weather: mainly clear, 26 C, wind 8 km/h</title>
-    <rect id="window-pane-1" x="82" y="88" width="92" height="64" fill="#26334a"/>
-    <rect id="window-pane-2" x="186" y="88" width="92" height="64" fill="#26334a"/>
-    <rect id="window-pane-3" x="82" y="160" width="92" height="64" fill="#26334a"/>
-    <rect id="window-pane-4" x="186" y="160" width="92" height="64" fill="#26334a"/>
+    <title id="window-weather-summary">Guntur weather: clear, 26 C, wind 7 km/h</title>
+    <rect id="window-pane-1" x="82" y="88" width="92" height="64" fill="#17243d"/>
+    <rect id="window-pane-2" x="186" y="88" width="92" height="64" fill="#17243d"/>
+    <rect id="window-pane-3" x="82" y="160" width="92" height="64" fill="#17243d"/>
+    <rect id="window-pane-4" x="186" y="160" width="92" height="64" fill="#17243d"/>
     <defs>
       <clipPath id="window-glass-clip">
         <rect x="82" y="88" width="92" height="64"/>
@@ -35,7 +35,7 @@
       <rect x="100" y="181" width="4" height="4"/>
       <rect x="245" y="191" width="5" height="5"/>
     </g>
-    <g id="window-weather-clouds" display="inline" clip-path="url(#window-glass-clip)" fill="#d8e0e3">
+    <g id="window-weather-clouds" display="none" clip-path="url(#window-glass-clip)" fill="#d8e0e3">
       <rect x="101" y="105" width="44" height="12"/>
       <rect x="112" y="97" width="23" height="10"/>
       <rect x="202" y="173" width="52" height="13"/>
@@ -88,13 +88,13 @@
   <text x="529" y="105" text-anchor="middle" fill="#20232b" font-family="monospace" font-size="24" font-weight="700" letter-spacing="1">B V B S N D S GNANA TEJA</text>
 
   <g id="wall-clock">
-  <title id="clock-time">8:13 PM IST</title>
+  <title id="clock-time">8:18 PM IST</title>
   <rect x="786" y="82" width="88" height="88" rx="44" fill="#f3e8d2" stroke="#11171d" stroke-width="6"/>
-  <path id="clock-minute-hand" d="M830 126V101" fill="none" stroke="#34323a" stroke-width="4" transform="rotate(78.3 830 126)">
-    <animateTransform id="clock-minute-sweep" attributeName="transform" type="rotate" from="78.3 830 126" to="438.3 830 126" dur="3600s" calcMode="linear" repeatCount="indefinite"/>
+  <path id="clock-minute-hand" d="M830 126V101" fill="none" stroke="#34323a" stroke-width="4" transform="rotate(112.1 830 126)">
+    <animateTransform id="clock-minute-sweep" attributeName="transform" type="rotate" from="112.1 830 126" to="472.1 830 126" dur="3600s" calcMode="linear" repeatCount="indefinite"/>
   </path>
-  <path id="clock-hour-hand" d="M830 126V108" fill="none" stroke="#34323a" stroke-width="5" transform="rotate(246.5 830 126)">
-    <animateTransform id="clock-hour-sweep" attributeName="transform" type="rotate" from="246.5 830 126" to="606.5 830 126" dur="43200s" calcMode="linear" repeatCount="indefinite"/>
+  <path id="clock-hour-hand" d="M830 126V108" fill="none" stroke="#34323a" stroke-width="5" transform="rotate(249.3 830 126)">
+    <animateTransform id="clock-hour-sweep" attributeName="transform" type="rotate" from="249.3 830 126" to="609.3 830 126" dur="43200s" calcMode="linear" repeatCount="indefinite"/>
   </path>
   </g>
   <rect x="760" y="208" width="170" height="10" fill="#714c37"/>

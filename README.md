@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./pixel-studio.svg?v=827ed063054c" alt="Pixel-art coding room with a live IST clock, Guntur weather, recent commits, and language books." width="100%">
+<img src="./pixel-studio.svg?v=7fac594ee447" alt="Pixel-art coding room with a live IST clock, Guntur weather, recent commits, and language books." width="100%">
 
 </div>
 
@@ -41,4 +41,4 @@ The monitor scrolls through recent commits only. The bookshelf turns my most-use
   </tr>
 </table>
 
-<img src="./profile-activity.svg?v=162947d339bc" alt="Contribution activity heat map with current and best streaks." width="100%">
+<img src="./profile-activity.svg?v=c7b49ebbaccc" alt="Contribution activity heat map with current and best streaks." width="100%">
