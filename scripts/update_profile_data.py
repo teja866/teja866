@@ -242,10 +242,11 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
     activity_path.write_text(activity, encoding="utf-8")
 
     activity_stats_path = ROOT / "profile-activity-stats.svg"
-    activity_stats = activity_stats_path.read_text(encoding="utf-8")
-    for element_id, value in activity_values:
-        activity_stats = replace_text(activity_stats, element_id, value)
-    activity_stats_path.write_text(activity_stats, encoding="utf-8")
+    if activity_stats_path.exists():
+        activity_stats = activity_stats_path.read_text(encoding="utf-8")
+        for element_id, value in activity_values:
+            activity_stats = replace_text(activity_stats, element_id, value)
+        activity_stats_path.write_text(activity_stats, encoding="utf-8")
 
     for repo_name, card_name in featured_repos:
         project_repo = repo_by_name[repo_name]

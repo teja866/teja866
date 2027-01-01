@@ -42,11 +42,11 @@
   </path>
   <rect x="760" y="208" width="170" height="10" fill="#714c37"/>
   <g>
-    <title id="book-language-1">JavaScript</title>
+    <title id="book-language-1">Python</title>
     <rect x="770" y="171" width="20" height="37" fill="#e24f32"/>
   </g>
   <g>
-    <title id="book-language-2">Python</title>
+    <title id="book-language-2">JavaScript</title>
     <rect x="796" y="181" width="17" height="27" fill="#f3d45f"/>
   </g>
   <g>
@@ -91,13 +91,13 @@
     <g fill="#77d69b" font-family="monospace" font-size="10">
       <text x="394" y="222">$ git log --oneline</text>
       <text id="monitor-commit-1" x="394" y="240">coding-solutions: docs: update global stat</text>
-      <text id="monitor-commit-2" x="394" y="258">coding-solutions: docs: add README for Pri</text>
-      <text id="monitor-commit-3" x="394" y="276">coding-solutions: ✅ Print all Divisors of </text>
+      <text id="monitor-commit-2" x="394" y="258">coding-solutions: docs: add README for Sea</text>
+      <text id="monitor-commit-3" x="394" y="276">coding-solutions: ✅ Search Insert Position</text>
       <text id="monitor-commit-4" x="394" y="294">coding-solutions: docs: update global stat</text>
       <text x="394" y="312">$ git log --oneline</text>
       <text id="monitor-commit-1-loop" x="394" y="330">coding-solutions: docs: update global stat</text>
-      <text id="monitor-commit-2-loop" x="394" y="348">coding-solutions: docs: add README for Pri</text>
-      <text id="monitor-commit-3-loop" x="394" y="366">coding-solutions: ✅ Print all Divisors of </text>
+      <text id="monitor-commit-2-loop" x="394" y="348">coding-solutions: docs: add README for Sea</text>
+      <text id="monitor-commit-3-loop" x="394" y="366">coding-solutions: ✅ Search Insert Position</text>
       <text id="monitor-commit-4-loop" x="394" y="384">coding-solutions: docs: update global stat</text>
       <rect x="514" y="213" width="5" height="9" fill="#d9e3dc">
         <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
