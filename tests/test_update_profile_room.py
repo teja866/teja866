@@ -1,0 +1,144 @@
+import json
+import unittest
+from datetime import datetime
+from io import BytesIO
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+from xml.etree import ElementTree
+from zoneinfo import ZoneInfo
+from unittest.mock import patch
+
+from scripts.update_profile_room import (
+    fetch_weather,
+    render_room,
+    replace_room_image_cache_key,
+    weather_layers,
+)
+
+
+ROOT = Path(__file__).resolve().parents[1]
+TIMEZONE = ZoneInfo("Asia/Kolkata")
+
+
+def element_by_id(svg: str, element_id: str) -> ElementTree.Element:
+    root = ElementTree.fromstring(svg)
+    return next(element for element in root.iter() if element.get("id") == element_id)
+
+
+class RoomRenderingTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.svg = (ROOT / "pixel-studio.svg").read_text(encoding="utf-8")
+
+    def test_night_weather_and_clock_are_rendered_from_ist_and_conditions(self) -> None:
+        weather = {
+            "temperature_2m": 22,
+            "apparent_temperature": 23,
+            "is_day": 0,
+            "weather_code": 45,
+            "wind_speed_10m": 35,
+        }
+
+        rendered = render_room(
+            self.svg,
+            datetime(2027, 1, 1, 22, 34, 30, tzinfo=TIMEZONE),
+            weather,
+        )
+
+        self.assertEqual(element_by_id(rendered, "window-moon").get("display"), "inline")
+        self.assertEqual(element_by_id(rendered, "window-sun").get("display"), "none")
+        self.assertEqual(
+            element_by_id(rendered, "window-weather-fog").get("display"), "inline"
+        )
+        self.assertEqual(
+            element_by_id(rendered, "window-weather-wind").get("display"), "inline"
+        )
+        self.assertEqual(
+            element_by_id(rendered, "clock-minute-sweep").get("from"),
+            "207.0 830 126",
+        )
+        self.assertEqual(
+            element_by_id(rendered, "clock-minute-sweep").get("to"),
+            "567.0 830 126",
+        )
+        self.assertEqual(
+            element_by_id(rendered, "clock-minute-sweep").get("calcMode"), "linear"
+        )
+        self.assertIn(
+            "Guntur weather: windy, fog",
+            element_by_id(rendered, "description").text,
+        )
+
+    def test_day_snow_uses_sun_and_snowfall_visuals(self) -> None:
+        weather = {
+            "temperature_2m": 1,
+            "apparent_temperature": -2,
+            "is_day": 1,
+            "weather_code": 71,
+            "wind_speed_10m": 4,
+        }
+
+        rendered = render_room(
+            self.svg,
+            datetime(2027, 1, 1, 12, 0, tzinfo=TIMEZONE),
+            weather,
+        )
+
+        self.assertEqual(element_by_id(rendered, "window-sun").get("display"), "inline")
+        self.assertEqual(element_by_id(rendered, "window-moon").get("display"), "none")
+        self.assertEqual(
+            element_by_id(rendered, "window-weather-snow").get("display"), "inline"
+        )
+
+    def test_rain_and_heat_conditions_get_distinct_visual_layers(self) -> None:
+        layers = weather_layers(
+            {
+                "weather_code": 61,
+                "wind_speed_10m": 8,
+                "apparent_temperature": 39,
+            }
+        )
+
+        self.assertEqual(layers, {"clouds", "rain", "heat"})
+
+    def test_monitor_shows_commits_without_project_previews(self) -> None:
+        root = ElementTree.fromstring(self.svg)
+        ids = {element.get("id") for element in root.iter()}
+
+        self.assertIn("monitor-commit-1", ids)
+        self.assertNotIn("monitor-cinepass", ids)
+        self.assertNotIn("monitor-healthcare", ids)
+
+
+class WeatherRequestTests(unittest.TestCase):
+    def test_fetches_current_weather_for_guntur(self) -> None:
+        payload = {
+            "current": {
+                "temperature_2m": 31.2,
+                "apparent_temperature": 35.1,
+                "is_day": 1,
+                "weather_code": 2,
+                "wind_speed_10m": 12.3,
+            }
+        }
+        with patch(
+            "scripts.update_profile_room.urlopen",
+            return_value=BytesIO(json.dumps(payload).encode("utf-8")),
+        ) as open_url:
+            weather = fetch_weather()
+
+        self.assertEqual(weather["weather_code"], 2)
+        query = parse_qs(urlparse(open_url.call_args.args[0].full_url).query)
+        self.assertEqual(query["latitude"], ["16.3067"])
+        self.assertEqual(query["longitude"], ["80.4365"])
+
+    def test_cache_key_tracks_the_refreshed_room_svg(self) -> None:
+        markdown = '<img src="./pixel-studio.svg" alt="Room">'
+
+        self.assertEqual(
+            replace_room_image_cache_key(markdown, "new"),
+            '<img src="./pixel-studio.svg?v=new" alt="Room">',
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

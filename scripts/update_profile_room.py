@@ -3,15 +3,36 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
+import json
 import re
 from datetime import datetime
 from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SVG_PATH = ROOT / "pixel-studio.svg"
+README_PATH = ROOT / "README.md"
 TIMEZONE = ZoneInfo("Asia/Kolkata")
+WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
+WEATHER_PARAMS = {
+    "latitude": "16.3067",
+    "longitude": "80.4365",
+    "current": (
+        "temperature_2m,apparent_temperature,is_day,weather_code,wind_speed_10m"
+    ),
+    "timezone": TIMEZONE.key,
+    "temperature_unit": "celsius",
+    "wind_speed_unit": "kmh",
+}
+PRECIPITATION_CODES = {
+    51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82, 95, 96, 99
+}
+SNOW_CODES = {71, 73, 75, 77, 85, 86}
 
 
 def set_attribute(svg: str, element_id: str, attribute: str, value: str) -> str:
@@ -33,26 +54,144 @@ def set_attribute(svg: str, element_id: str, attribute: str, value: str) -> str:
     return svg[: match.start()] + updated_tag + svg[match.end() :]
 
 
-def scene_for(local_time: datetime) -> tuple[str, str, bool]:
-    hour = local_time.hour
-    if 5 <= hour < 7:
-        return "#df946a", "dawn", False
-    if 7 <= hour < 17:
-        return "#80c7f5", "day", False
-    if 17 <= hour < 19:
-        return "#dc8b67", "dusk", False
-    return "#17243d", "night", True
+def fetch_weather() -> dict:
+    request = Request(
+        f"{WEATHER_URL}?{urlencode(WEATHER_PARAMS)}",
+        headers={"Accept": "application/json", "User-Agent": "teja866-profile-room"},
+    )
+    try:
+        with urlopen(request, timeout=20) as response:
+            payload = json.load(response)
+    except HTTPError as error:
+        raise RuntimeError(f"Current weather request failed: {error}") from error
+    except URLError as error:
+        raise RuntimeError(f"Current weather request failed: {error}") from error
+    except json.JSONDecodeError as error:
+        raise RuntimeError("Weather service returned invalid JSON.") from error
+
+    current = payload.get("current") if isinstance(payload, dict) else None
+    required = (
+        "temperature_2m",
+        "apparent_temperature",
+        "is_day",
+        "weather_code",
+        "wind_speed_10m",
+    )
+    if not isinstance(current, dict) or any(key not in current for key in required):
+        raise RuntimeError("Weather service returned incomplete current conditions.")
+    return current
 
 
-def render_room(svg: str, now: datetime) -> str:
+def weather_layers(weather: dict) -> set[str]:
+    code = int(weather["weather_code"])
+    layers: set[str] = set()
+    if code in {1, 2, 3} or code in {45, 48} or code in PRECIPITATION_CODES | SNOW_CODES:
+        layers.add("clouds")
+    if code in {45, 48}:
+        layers.add("fog")
+    if code in PRECIPITATION_CODES:
+        layers.add("rain")
+    if code in SNOW_CODES:
+        layers.add("snow")
+    if code in {95, 96, 99}:
+        layers.add("storm")
+    if float(weather["wind_speed_10m"]) >= 30:
+        layers.add("wind")
+    if float(weather["apparent_temperature"]) >= 36:
+        layers.add("heat")
+    return layers
+
+
+def weather_label(code: int) -> str:
+    if code == 0:
+        return "clear"
+    if code == 1:
+        return "mainly clear"
+    if code == 2:
+        return "partly cloudy"
+    if code == 3:
+        return "overcast"
+    if code in {45, 48}:
+        return "fog"
+    if code in {51, 53, 55, 56, 57}:
+        return "drizzle"
+    if code in {61, 63, 65, 66, 67, 80, 81, 82}:
+        return "rain"
+    if code in SNOW_CODES:
+        return "snow"
+    if code in {95, 96, 99}:
+        return "thunderstorm"
+    return "changing conditions"
+
+
+def sky_color(layers: set[str], is_day: bool) -> str:
+    if "storm" in layers:
+        return "#35404f"
+    if "snow" in layers:
+        return "#91a9b4"
+    if "rain" in layers:
+        return "#526c82"
+    if "fog" in layers:
+        return "#87999f"
+    if "clouds" in layers:
+        return "#71889a" if is_day else "#26334a"
+    if "heat" in layers:
+        return "#e3a16b" if is_day else "#3b3540"
+    return "#80c7f5" if is_day else "#17243d"
+
+
+def replace_text(svg: str, element_id: str, text: str) -> str:
+    pattern = re.compile(
+        rf'(?P<opening><(?P<tag>[A-Za-z][\w:-]*)\b'
+        rf'(?=[^>]*\bid="{re.escape(element_id)}")[^>]*>)'
+        rf'.*?(?P<closing></(?P=tag)>)',
+        re.DOTALL,
+    )
+    updated, count = pattern.subn(
+        lambda match: (
+            f"{match.group('opening')}{html.escape(text)}{match.group('closing')}"
+        ),
+        svg,
+        count=1,
+    )
+    if count != 1:
+        raise ValueError(f"Could not update SVG text element {element_id!r}")
+    return updated
+
+
+def replace_room_image_cache_key(markdown: str, version: str) -> str:
+    pattern = re.compile(
+        r'(?P<source><img\b[^>]*?\bsrc="\./pixel-studio\.svg)'
+        r'(?:\?v=[^"]*)?(?P<quote>")'
+    )
+    updated, count = pattern.subn(
+        lambda match: f'{match.group("source")}?v={version}{match.group("quote")}',
+        markdown,
+        count=1,
+    )
+    if count != 1:
+        raise ValueError("Could not update the Pixel Studio image URL in README.md")
+    return updated
+
+
+def render_room(svg: str, now: datetime, weather: dict) -> str:
     local_time = now.astimezone(TIMEZONE)
-    sky_color, scene, is_night = scene_for(local_time)
+    is_day = bool(int(weather["is_day"]))
+    layers = weather_layers(weather)
+    color = sky_color(layers, is_day)
     for pane in range(1, 5):
-        svg = set_attribute(svg, f"window-pane-{pane}", "fill", sky_color)
+        svg = set_attribute(svg, f"window-pane-{pane}", "fill", color)
 
-    svg = set_attribute(svg, "window-sun", "display", "none" if is_night else "inline")
-    svg = set_attribute(svg, "window-moon", "display", "inline" if is_night else "none")
-    svg = set_attribute(svg, "window-stars", "display", "inline" if is_night else "none")
+    svg = set_attribute(svg, "window-sun", "display", "inline" if is_day else "none")
+    svg = set_attribute(svg, "window-moon", "display", "none" if is_day else "inline")
+    svg = set_attribute(svg, "window-stars", "display", "none" if is_day else "inline")
+    for layer in ("clouds", "rain", "fog", "snow", "wind", "heat", "storm"):
+        svg = set_attribute(
+            svg,
+            f"window-weather-{layer}",
+            "display",
+            "inline" if layer in layers else "none",
+        )
 
     minute_angle = local_time.minute * 6 + local_time.second / 10
     elapsed_hour_seconds = (
@@ -95,28 +234,43 @@ def render_room(svg: str, now: datetime) -> str:
     )
 
     clock_text = local_time.strftime("%I:%M %p").lstrip("0")
-    description = (
-        "A pixel-art coding room at "
-        f"{clock_text} {TIMEZONE.key}, with a {scene} sky outside the window."
+    svg = replace_text(svg, "clock-time", f"{clock_text} IST")
+    condition = weather_label(int(weather["weather_code"]))
+    if "heat" in layers:
+        condition = f"hot, {condition}"
+    if "wind" in layers:
+        condition = f"windy, {condition}"
+    summary = (
+        f"Guntur weather: {condition}, "
+        f"{float(weather['temperature_2m']):.0f} C, "
+        f"wind {float(weather['wind_speed_10m']):.0f} km/h"
     )
-    svg = re.sub(
-        r'<desc id="description">.*?</desc>',
-        f'<desc id="description">{html.escape(description)}</desc>',
+    svg = replace_text(svg, "window-weather-summary", summary)
+    svg = replace_text(
         svg,
-        count=1,
-        flags=re.DOTALL,
+        "description",
+        f"A pixel-art coding room at {clock_text} IST. {summary}.",
     )
     return svg
 
 
 def main() -> None:
     source = SVG_PATH.read_text(encoding="utf-8")
-    updated = render_room(source, datetime.now(TIMEZONE))
-    if updated != source:
+    updated = render_room(source, datetime.now(TIMEZONE), fetch_weather())
+    changed = updated != source
+    if changed:
         SVG_PATH.write_text(updated, encoding="utf-8")
-        print(f"Updated room scene for {datetime.now(TIMEZONE):%Y-%m-%d %H:%M %Z}")
-    else:
-        print("Room scene is already current.")
+    version = hashlib.sha256(updated.encode("utf-8")).hexdigest()[:12]
+    readme = README_PATH.read_text(encoding="utf-8")
+    updated_readme = replace_room_image_cache_key(readme, version)
+    if updated_readme != readme:
+        README_PATH.write_text(updated_readme, encoding="utf-8")
+        changed = True
+    status = "Updated" if changed else "Already current"
+    print(
+        f"{status} Pixel Studio for {datetime.now(TIMEZONE):%Y-%m-%d %H:%M %Z} "
+        "with Guntur weather."
+    )
 
 
 if __name__ == "__main__":

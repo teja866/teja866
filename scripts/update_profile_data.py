@@ -51,6 +51,33 @@ LANGUAGE_BADGES = {
     "Python": "PY",
     "Java": "JV",
 }
+BOOK_STYLES = {
+    "C": ("#555555", "C"),
+    "C#": ("#68217a", "C#"),
+    "C++": ("#f34b7d", "C+"),
+    "CSS": ("#663399", "CSS"),
+    "Go": ("#00add8", "GO"),
+    "HTML": ("#e34c26", "HT"),
+    "Java": ("#b07219", "JV"),
+    "JavaScript": ("#f1e05a", "JS"),
+    "Jupyter Notebook": ("#da5b0b", "JN"),
+    "PHP": ("#4f5d95", "PHP"),
+    "Python": ("#3572a5", "PY"),
+    "Ruby": ("#701516", "RB"),
+    "Rust": ("#dea584", "RS"),
+    "Shell": ("#89e051", "SH"),
+    "TypeScript": ("#3178c6", "TS"),
+    "No language data": ("#4b5967", "--"),
+}
+BOOK_PALETTE = ("#7561a8", "#338b81", "#c06c45", "#5777a8", "#9b793e")
+
+
+def language_book_style(language: str, index: int) -> tuple[str, str]:
+    style = BOOK_STYLES.get(language)
+    if style:
+        return style
+    initials = "".join(part[0] for part in re.findall(r"[A-Za-z0-9]+", language))
+    return BOOK_PALETTE[index % len(BOOK_PALETTE)], initials[:3].upper() or "??"
 
 
 def api_json(url: str, payload: dict | None = None) -> dict | list:
@@ -396,6 +423,9 @@ def update_assets(
     languages.extend(["No language data"] * (5 - len(languages)))
     for index, language in enumerate(languages, 1):
         room = replace_text(room, f"book-language-{index}", language)
+        cover, label = language_book_style(language, index - 1)
+        room = replace_attribute(room, f"book-cover-{index}", "fill", cover)
+        room = replace_text(room, f"book-label-{index}", label)
     for index, message in enumerate(messages, 1):
         room = replace_text(room, f"monitor-commit-{index}", message)
         room = replace_text(room, f"monitor-commit-{index}-loop", message)

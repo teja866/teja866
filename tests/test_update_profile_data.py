@@ -1,7 +1,11 @@
 import unittest
 from datetime import date, timedelta
 
-from scripts.update_profile_data import replace_activity_image_cache_key, streaks
+from scripts.update_profile_data import (
+    language_book_style,
+    replace_activity_image_cache_key,
+    streaks,
+)
 
 
 def contribution_days(start: date, counts: list[int]) -> list[dict]:
@@ -44,6 +48,12 @@ class ActivityImageCacheTests(unittest.TestCase):
             replace_activity_image_cache_key(markdown, "new"),
             '<img src="./profile-activity.svg?v=new" alt="Activity" width="100%">',
         )
+
+
+class BookStyleTests(unittest.TestCase):
+    def test_common_languages_have_distinct_book_spine_styles(self) -> None:
+        self.assertEqual(language_book_style("Python", 0), ("#3572a5", "PY"))
+        self.assertEqual(language_book_style("JavaScript", 1), ("#f1e05a", "JS"))
 
 
 if __name__ == "__main__":
