@@ -8,7 +8,7 @@ The monitor rotates through recent commits and project previews. The bookshelf l
 
 [GitHub](https://github.com/teja866)
 
-<img src="./profile-about.svg" alt="About: B V B S N D S Gnana Teja, Computer Science Engineering student at K L University, working on coding-solutions. Profile totals update automatically." width="100%">
+<img src="./profile-about.svg?v=b28b85f45828" alt="About: B V B S N D S Gnana Teja, Computer Science Engineering student at K L University, working on coding-solutions. Profile totals update automatically." width="100%">
 
 <img src="./profile-stats.svg" alt="Automatically updated commits, pull requests, stars, and contribution streak." width="100%">
 

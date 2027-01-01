@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import html
 import json
 import os
@@ -167,6 +168,21 @@ def replace_attribute(svg: str, element_id: str, attribute: str, value: str) -> 
     return svg[: match.start()] + updated_tag + svg[match.end() :]
 
 
+def replace_about_image_cache_key(markdown: str, version: str) -> str:
+    pattern = re.compile(
+        r'(?P<source><img\b[^>]*?\bsrc="\./profile-about\.svg)'
+        r'(?:\?v=[^"]*)?(?P<quote>")'
+    )
+    updated, count = pattern.subn(
+        lambda match: f'{match.group("source")}?v={version}{match.group("quote")}',
+        markdown,
+        count=1,
+    )
+    if count != 1:
+        raise ValueError("Could not update the About image URL in README.md")
+    return updated
+
+
 def avatar_data_uri(url: str) -> str:
     request = Request(
         url,
@@ -262,9 +278,13 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
         "https://avatars.githubusercontent.com/"
     ):
         raise RuntimeError("GitHub returned an invalid profile avatar URL.")
-    about = replace_attribute(
-        about, "profile-avatar", "href", avatar_data_uri(avatar_url)
-    )
+    avatar_data = avatar_data_uri(avatar_url)
+    about = replace_attribute(about, "profile-avatar", "href", avatar_data)
+    readme_path = ROOT / "README.md"
+    readme = readme_path.read_text(encoding="utf-8")
+    avatar_version = hashlib.sha256(avatar_data.encode("ascii")).hexdigest()[:12]
+    readme = replace_about_image_cache_key(readme, avatar_version)
+    readme_path.write_text(readme, encoding="utf-8")
     about = replace_text(
         about,
         "profile-metrics",
