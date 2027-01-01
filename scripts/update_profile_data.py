@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import base64
 import html
 import json
 import os
@@ -166,6 +167,31 @@ def replace_attribute(svg: str, element_id: str, attribute: str, value: str) -> 
     return svg[: match.start()] + updated_tag + svg[match.end() :]
 
 
+def avatar_data_uri(url: str) -> str:
+    request = Request(
+        url,
+        headers={
+            "Accept": "image/png,image/jpeg,image/gif,image/webp",
+            "User-Agent": "teja866-profile-updater",
+        },
+    )
+    try:
+        with urlopen(request, timeout=30) as response:
+            content_type = response.headers.get_content_type()
+            image_data = response.read()
+    except HTTPError as error:
+        raise RuntimeError(f"GitHub avatar request failed: {error}") from error
+    except URLError as error:
+        raise RuntimeError(f"GitHub avatar request failed: {error}") from error
+
+    if content_type not in {"image/png", "image/jpeg", "image/gif", "image/webp"}:
+        raise RuntimeError(f"GitHub returned an unsupported avatar type: {content_type}")
+    if not image_data:
+        raise RuntimeError("GitHub returned an empty profile avatar.")
+    encoded = base64.b64encode(image_data).decode("ascii")
+    return f"data:{content_type};base64,{encoded}"
+
+
 def replace_activity_grid(svg: str, weeks: list[dict]) -> str:
     cells = []
     for column, week in enumerate(weeks[-28:]):
@@ -236,7 +262,9 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
         "https://avatars.githubusercontent.com/"
     ):
         raise RuntimeError("GitHub returned an invalid profile avatar URL.")
-    about = replace_attribute(about, "profile-avatar", "href", avatar_url)
+    about = replace_attribute(
+        about, "profile-avatar", "href", avatar_data_uri(avatar_url)
+    )
     about = replace_text(
         about,
         "profile-metrics",
