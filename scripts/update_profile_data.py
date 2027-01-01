@@ -146,6 +146,26 @@ def replace_text(svg: str, element_id: str, text: str) -> str:
     return updated
 
 
+def replace_attribute(svg: str, element_id: str, attribute: str, value: str) -> str:
+    tag_pattern = re.compile(
+        rf'<(?P<tag>[A-Za-z][\w:-]*)\b(?=[^>]*\bid="{re.escape(element_id)}")[^>]*>'
+    )
+    match = tag_pattern.search(svg)
+    if not match:
+        raise ValueError(f"Could not find SVG element {element_id!r}")
+
+    tag = match.group()
+    attribute_pattern = re.compile(rf'\b{re.escape(attribute)}="[^"]*"')
+    updated_tag, count = attribute_pattern.subn(
+        f'{attribute}="{html.escape(value, quote=True)}"', tag, count=1
+    )
+    if count != 1:
+        raise ValueError(
+            f"Could not update SVG attribute {attribute!r} on {element_id!r}"
+        )
+    return svg[: match.start()] + updated_tag + svg[match.end() :]
+
+
 def replace_activity_grid(svg: str, weeks: list[dict]) -> str:
     cells = []
     for column, week in enumerate(weeks[-28:]):
@@ -211,6 +231,12 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
 
     about_path = ROOT / "profile-about.svg"
     about = about_path.read_text(encoding="utf-8")
+    avatar_url = profile.get("avatar_url")
+    if not isinstance(avatar_url, str) or not avatar_url.startswith(
+        "https://avatars.githubusercontent.com/"
+    ):
+        raise RuntimeError("GitHub returned an invalid profile avatar URL.")
+    about = replace_attribute(about, "profile-avatar", "href", avatar_url)
     about = replace_text(
         about,
         "profile-metrics",
@@ -242,10 +268,11 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
     activity_path.write_text(activity, encoding="utf-8")
 
     activity_stats_path = ROOT / "profile-activity-stats.svg"
-    activity_stats = activity_stats_path.read_text(encoding="utf-8")
-    for element_id, value in activity_values:
-        activity_stats = replace_text(activity_stats, element_id, value)
-    activity_stats_path.write_text(activity_stats, encoding="utf-8")
+    if activity_stats_path.exists():
+        activity_stats = activity_stats_path.read_text(encoding="utf-8")
+        for element_id, value in activity_values:
+            activity_stats = replace_text(activity_stats, element_id, value)
+        activity_stats_path.write_text(activity_stats, encoding="utf-8")
 
     for repo_name, card_name in featured_repos:
         project_repo = repo_by_name[repo_name]

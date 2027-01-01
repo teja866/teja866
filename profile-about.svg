@@ -6,14 +6,9 @@
   <text x="32" y="88" fill="#f3f6fb" font-family="sans-serif" font-size="29" font-weight="800" letter-spacing="1">B V B S N D S GNANA TEJA</text>
   <text x="32" y="137" fill="#c1c8d0" font-family="sans-serif" font-size="17">Computer Science Engineering student at K L University.</text>
   <text x="32" y="162" fill="#c1c8d0" font-family="sans-serif" font-size="17">Working on coding-solutions right now.</text>
-  <text id="profile-metrics" x="32" y="196" fill="#929ba6" font-family="monospace" font-size="13">1 followers  ·  25 repositories  ·  2 stars</text>
+  <text id="profile-metrics" x="32" y="196" fill="#929ba6" font-family="monospace" font-size="13">1 followers  ·  27 repositories  ·  2 stars</text>
 
   <rect x="726" y="54" width="128" height="128" fill="#0d1117" stroke="#e6edf3" stroke-width="4"/>
   <rect x="737" y="65" width="106" height="106" fill="#19212b" stroke="#c7d0d9" stroke-width="3"/>
-  <rect x="750" y="78" width="80" height="34" fill="#b95e61"/>
-  <rect x="762" y="78" width="12" height="18" fill="#e7b6b5"/>
-  <rect x="794" y="78" width="12" height="18" fill="#e7b6b5"/>
-  <rect x="750" y="124" width="80" height="34" fill="#b95e61"/>
-  <rect x="762" y="124" width="12" height="18" fill="#e7b6b5"/>
-  <rect x="794" y="124" width="12" height="18" fill="#e7b6b5"/>
+  <image id="profile-avatar" x="739" y="67" width="102" height="102" preserveAspectRatio="xMidYMid slice" href="https://avatars.githubusercontent.com/u/187091182?v=4"/>
 </svg>

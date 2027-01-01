@@ -4,7 +4,7 @@
 
 </div>
 
-The monitor rotates through recent commits and project previews. The bookshelf labels my most-used repository languages; open the room image to inspect each book's tooltip.
+The monitor rotates through recent commits and project previews. The bookshelf labels my most-used repository languages; open the room image to inspect each book's tooltip. Profile stats and avatar refresh automatically on a 15-minute schedule.
 
 [GitHub](https://github.com/teja866)
 
