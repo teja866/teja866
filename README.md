@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./pixel-studio.svg?v=07e63abd7968" alt="Pixel-art coding room with a live IST clock, Guntur weather, recent commits, and language books." width="100%">
+<img src="./pixel-studio.svg?v=b3476f954b8c" alt="Pixel-art coding room with a live IST clock, Guntur weather, recent commits, and language books." width="100%">
 
 </div>
 
@@ -41,4 +41,4 @@ The monitor scrolls through recent commits only. The bookshelf turns my most-use
   </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/teja866/teja866/output/profile-activity.svg?v=202701012035" alt="Animated GitHub contribution heat map with a snake and current streak statistics." width="100%">
+<img src="https://raw.githubusercontent.com/teja866/teja866/output/profile-activity.svg?v=202701012037" alt="Animated GitHub contribution heat map with a snake and current streak statistics." width="100%">
