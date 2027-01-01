@@ -21,11 +21,9 @@ USERNAME = "teja866"
 TIMEZONE = ZoneInfo("Asia/Kolkata")
 API_URL = "https://api.github.com"
 GRAPHQL_QUERY = """
-query($login: String!) {
+query($login: String!, $yearStart: DateTime!, $now: DateTime!) {
   user(login: $login) {
     contributionsCollection {
-      totalCommitContributions
-      totalPullRequestContributions
       contributionCalendar {
         totalContributions
         weeks {
@@ -34,6 +32,13 @@ query($login: String!) {
             contributionCount
           }
         }
+      }
+    }
+    yearToDate: contributionsCollection(from: $yearStart, to: $now) {
+      totalCommitContributions
+      totalPullRequestContributions
+      contributionCalendar {
+        totalContributions
       }
     }
   }
@@ -46,6 +51,33 @@ LANGUAGE_BADGES = {
     "Python": "PY",
     "Java": "JV",
 }
+BOOK_STYLES = {
+    "C": ("#555555", "C"),
+    "C#": ("#68217a", "C#"),
+    "C++": ("#f34b7d", "C+"),
+    "CSS": ("#663399", "CSS"),
+    "Go": ("#00add8", "GO"),
+    "HTML": ("#e34c26", "HT"),
+    "Java": ("#b07219", "JV"),
+    "JavaScript": ("#f1e05a", "JS"),
+    "Jupyter Notebook": ("#da5b0b", "JN"),
+    "PHP": ("#4f5d95", "PHP"),
+    "Python": ("#3572a5", "PY"),
+    "Ruby": ("#701516", "RB"),
+    "Rust": ("#dea584", "RS"),
+    "Shell": ("#89e051", "SH"),
+    "TypeScript": ("#3178c6", "TS"),
+    "No language data": ("#4b5967", "--"),
+}
+BOOK_PALETTE = ("#7561a8", "#338b81", "#c06c45", "#5777a8", "#9b793e")
+
+
+def language_book_style(language: str, index: int) -> tuple[str, str]:
+    style = BOOK_STYLES.get(language)
+    if style:
+        return style
+    initials = "".join(part[0] for part in re.findall(r"[A-Za-z0-9]+", language))
+    return BOOK_PALETTE[index % len(BOOK_PALETTE)], initials[:3].upper() or "??"
 
 
 def api_json(url: str, payload: dict | None = None) -> dict | list:
@@ -77,15 +109,24 @@ def api_json(url: str, payload: dict | None = None) -> dict | list:
         raise RuntimeError(f"GitHub API request failed for {url}: {error}") from error
 
 
-def fetch_profile_data() -> tuple[dict, list[dict], dict, list[str]]:
+def fetch_profile_data() -> tuple[dict, list[dict], dict, dict, list[str]]:
     profile = api_json(f"{API_URL}/users/{USERNAME}")
     repos = api_json(f"{API_URL}/users/{USERNAME}/repos?per_page=100&sort=updated")
     if not isinstance(profile, dict) or not isinstance(repos, list):
         raise RuntimeError("GitHub returned an unexpected profile or repository response.")
 
+    now = datetime.now(TIMEZONE)
+    year_start = now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
     graphql = api_json(
         f"{API_URL}/graphql",
-        {"query": GRAPHQL_QUERY, "variables": {"login": USERNAME}},
+        {
+            "query": GRAPHQL_QUERY,
+            "variables": {
+                "login": USERNAME,
+                "yearStart": year_start.isoformat(),
+                "now": now.isoformat(),
+            },
+        },
     )
     if not isinstance(graphql, dict) or graphql.get("errors"):
         errors = graphql.get("errors", []) if isinstance(graphql, dict) else []
@@ -94,6 +135,11 @@ def fetch_profile_data() -> tuple[dict, list[dict], dict, list[str]]:
     if not user:
         raise RuntimeError(f"GitHub returned no contribution data for {USERNAME}.")
     contributions = user["contributionsCollection"]
+    year_to_date = user.get("yearToDate")
+    if not isinstance(year_to_date, dict):
+        raise RuntimeError(
+            f"GitHub returned no year-to-date contribution data for {USERNAME}."
+        )
 
     recent_commits: list[tuple[str, str, str]] = []
     active_repos = sorted(
@@ -126,7 +172,7 @@ def fetch_profile_data() -> tuple[dict, list[dict], dict, list[str]]:
     ]
     while len(messages) < 4:
         messages.append("No recent commits")
-    return profile, repos, contributions, messages
+    return profile, repos, contributions, year_to_date, messages
 
 
 def replace_text(svg: str, element_id: str, text: str) -> str:
@@ -183,6 +229,21 @@ def replace_about_image_cache_key(markdown: str, version: str) -> str:
     return updated
 
 
+def replace_activity_image_cache_key(markdown: str, version: str) -> str:
+    pattern = re.compile(
+        r'(?P<source><img\b[^>]*?\bsrc="\./profile-activity\.svg)'
+        r'(?:\?v=[^"]*)?(?P<quote>")'
+    )
+    updated, count = pattern.subn(
+        lambda match: f'{match.group("source")}?v={version}{match.group("quote")}',
+        markdown,
+        count=1,
+    )
+    if count != 1:
+        raise ValueError("Could not update the activity image URL in README.md")
+    return updated
+
+
 def avatar_data_uri(url: str) -> str:
     request = Request(
         url,
@@ -233,25 +294,35 @@ def streaks(weeks: list[dict], today: date) -> tuple[int, int]:
     days = [day for week in weeks for day in week["contributionDays"]]
     best = run = 0
     previous_date: date | None = None
+    contributions_by_date: dict[date, int] = {}
     for day in days:
         day_date = date.fromisoformat(day["date"])
-        if int(day["contributionCount"]):
+        count = int(day["contributionCount"])
+        contributions_by_date[day_date] = count
+        if count:
             run = run + 1 if previous_date == day_date - timedelta(days=1) else 1
             best = max(best, run)
         else:
             run = 0
         previous_date = day_date
 
-    current_days = days[:-1] if days and days[-1]["date"] == today.isoformat() and not int(days[-1]["contributionCount"]) else days
     current = 0
-    for day in reversed(current_days):
-        if not int(day["contributionCount"]):
-            break
+    current_date = today
+    if not contributions_by_date.get(current_date, 0):
+        current_date -= timedelta(days=1)
+    while contributions_by_date.get(current_date, 0):
         current += 1
+        current_date -= timedelta(days=1)
     return current, best
 
 
-def update_assets(profile: dict, repos: list[dict], contributions: dict, messages: list[str]) -> None:
+def update_assets(
+    profile: dict,
+    repos: list[dict],
+    contributions: dict,
+    year_to_date: dict,
+    messages: list[str],
+) -> None:
     repo_by_name = {repo["name"]: repo for repo in repos}
     featured_repos = (
         ("SOAPROJECT", "project-soaproject.svg"),
@@ -295,8 +366,8 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
     stats_path = ROOT / "profile-stats.svg"
     stats = stats_path.read_text(encoding="utf-8")
     for element_id, value in (
-        ("stat-commits", str(int(contributions["totalCommitContributions"]))),
-        ("stat-pull-requests", str(int(contributions["totalPullRequestContributions"]))),
+        ("stat-commits", str(int(year_to_date["totalCommitContributions"]))),
+        ("stat-pull-requests", str(int(year_to_date["totalPullRequestContributions"]))),
         ("stat-stars", str(stars)),
         ("stat-best-streak", str(best_streak)),
     ):
@@ -309,11 +380,18 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
     activity_values = (
         ("activity-current-streak", f"{current_streak} day" + ("" if current_streak == 1 else "s")),
         ("activity-best-streak", f"{best_streak} day" + ("" if best_streak == 1 else "s")),
-        ("activity-total", str(int(calendar["totalContributions"]))),
+        (
+            "activity-total",
+            str(int(year_to_date["contributionCalendar"]["totalContributions"])),
+        ),
     )
     for element_id, value in activity_values:
         activity = replace_text(activity, element_id, value)
     activity_path.write_text(activity, encoding="utf-8")
+    activity_version = hashlib.sha256(activity.encode("utf-8")).hexdigest()[:12]
+    readme = readme_path.read_text(encoding="utf-8")
+    readme = replace_activity_image_cache_key(readme, activity_version)
+    readme_path.write_text(readme, encoding="utf-8")
 
     activity_stats_path = ROOT / "profile-activity-stats.svg"
     if activity_stats_path.exists():
@@ -345,6 +423,9 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
     languages.extend(["No language data"] * (5 - len(languages)))
     for index, language in enumerate(languages, 1):
         room = replace_text(room, f"book-language-{index}", language)
+        cover, label = language_book_style(language, index - 1)
+        room = replace_attribute(room, f"book-cover-{index}", "fill", cover)
+        room = replace_text(room, f"book-label-{index}", label)
     for index, message in enumerate(messages, 1):
         room = replace_text(room, f"monitor-commit-{index}", message)
         room = replace_text(room, f"monitor-commit-{index}-loop", message)
@@ -352,13 +433,13 @@ def update_assets(profile: dict, repos: list[dict], contributions: dict, message
 
 
 def main() -> None:
-    profile, repos, contributions, messages = fetch_profile_data()
-    update_assets(profile, repos, contributions, messages)
+    profile, repos, contributions, year_to_date, messages = fetch_profile_data()
+    update_assets(profile, repos, contributions, year_to_date, messages)
     print(
         "Updated profile data: "
-        f"{contributions['totalCommitContributions']} commits, "
-        f"{contributions['totalPullRequestContributions']} pull requests, "
-        f"{contributions['contributionCalendar']['totalContributions']} contributions."
+        f"{year_to_date['totalCommitContributions']} commits, "
+        f"{year_to_date['totalPullRequestContributions']} pull requests, "
+        f"{year_to_date['contributionCalendar']['totalContributions']} contributions."
     )
 
 

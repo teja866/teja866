@@ -1,0 +1,60 @@
+import unittest
+from datetime import date, timedelta
+
+from scripts.update_profile_data import (
+    language_book_style,
+    replace_activity_image_cache_key,
+    streaks,
+)
+
+
+def contribution_days(start: date, counts: list[int]) -> list[dict]:
+    return [
+        {
+            "date": (start + timedelta(days=offset)).isoformat(),
+            "contributionCount": count,
+        }
+        for offset, count in enumerate(counts)
+    ]
+
+
+class StreakTests(unittest.TestCase):
+    def test_current_streak_ends_yesterday_when_today_has_no_contributions(self) -> None:
+        today = date(2027, 1, 10)
+        days = contribution_days(today - timedelta(days=3), [0, 1, 1])
+
+        self.assertEqual(streaks([{"contributionDays": days}], today), (2, 2))
+
+    def test_current_streak_is_zero_when_last_contribution_is_older_than_yesterday(self) -> None:
+        today = date(2027, 1, 10)
+        days = contribution_days(today - timedelta(days=3), [1, 0])
+
+        self.assertEqual(streaks([{"contributionDays": days}], today), (0, 1))
+
+    def test_current_streak_includes_today_and_best_resets_after_a_gap(self) -> None:
+        today = date(2027, 1, 10)
+        days = contribution_days(today - timedelta(days=4), [1, 1, 0, 1, 1])
+
+        self.assertEqual(streaks([{"contributionDays": days}], today), (2, 2))
+
+
+class ActivityImageCacheTests(unittest.TestCase):
+    def test_cache_key_tracks_the_refreshed_activity_svg(self) -> None:
+        markdown = (
+            '<img src="./profile-activity.svg?v=old" alt="Activity" width="100%">'
+        )
+
+        self.assertEqual(
+            replace_activity_image_cache_key(markdown, "new"),
+            '<img src="./profile-activity.svg?v=new" alt="Activity" width="100%">',
+        )
+
+
+class BookStyleTests(unittest.TestCase):
+    def test_common_languages_have_distinct_book_spine_styles(self) -> None:
+        self.assertEqual(language_book_style("Python", 0), ("#3572a5", "PY"))
+        self.assertEqual(language_book_style("JavaScript", 1), ("#f1e05a", "JS"))
+
+
+if __name__ == "__main__":
+    unittest.main()

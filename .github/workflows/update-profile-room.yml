@@ -24,10 +24,13 @@ jobs:
       - name: Check out profile repository
         uses: actions/checkout@v4
 
+      - name: Test profile generators
+        run: python3 -m unittest discover -s tests -v
+
       - name: Update room and live profile data
         run: |
-          python3 scripts/update_profile_room.py
           python3 scripts/update_profile_data.py
+          python3 scripts/update_profile_room.py
 
       - name: Commit updated profile assets
         run: |

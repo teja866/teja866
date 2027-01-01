@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="./pixel-studio.svg" alt="Animated pixel-art coding room inspired by the reference design, with a tall desk lamp, raised workstation, swaying potted tree, and dog that walks, plays, and naps." width="100%">
+<img src="./pixel-studio.svg?v=827ed063054c" alt="Pixel-art coding room with a live IST clock, Guntur weather, recent commits, and language books." width="100%">
 
 </div>
 
-The monitor rotates through recent commits and project previews. The bookshelf labels my most-used repository languages; open the room image to inspect each book's tooltip. Profile stats and avatar refresh automatically on a 15-minute schedule.
+The monitor scrolls through recent commits only. The bookshelf turns my most-used repository languages into labeled book spines. The window shows current Guntur weather from Open-Meteo; its scene refreshes every 15 minutes while the clock hands animate continuously in IST.
 
 [GitHub](https://github.com/teja866)
 
@@ -41,4 +41,4 @@ The monitor rotates through recent commits and project previews. The bookshelf l
   </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/teja866/teja866/output/profile-activity.svg" alt="Animated contribution activity with current and best streaks." width="100%">
+<img src="./profile-activity.svg?v=162947d339bc" alt="Contribution activity heat map with current and best streaks." width="100%">
