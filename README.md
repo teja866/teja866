@@ -4,7 +4,7 @@
 
 </div>
 
-The monitor scrolls through recent commits only. The bookshelf turns my most-used repository languages into labeled book spines. The window shows current Guntur weather from Open-Meteo; its scene refreshes every 15 minutes while the clock hands animate continuously in IST.
+The monitor scrolls through recent commits only. The bookshelf turns my most-used repository languages into labeled book spines. The window shows current Guntur weather from Open-Meteo and refreshes with the profile every five minutes. The analog clock hands tick once per minute in IST between refreshes.
 
 [GitHub](https://github.com/teja866)
 

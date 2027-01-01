@@ -52,17 +52,22 @@ class RoomRenderingTests(unittest.TestCase):
         self.assertEqual(
             element_by_id(rendered, "window-weather-wind").get("display"), "inline"
         )
-        self.assertEqual(
-            element_by_id(rendered, "clock-minute-sweep").get("from"),
-            "207.0 830 126",
-        )
-        self.assertEqual(
-            element_by_id(rendered, "clock-minute-sweep").get("to"),
-            "567.0 830 126",
-        )
-        self.assertEqual(
-            element_by_id(rendered, "clock-minute-sweep").get("calcMode"), "linear"
-        )
+        minute_animation = element_by_id(rendered, "clock-minute-sweep")
+        minute_values = minute_animation.get("values", "").split(";")
+        minute_key_times = minute_animation.get("keyTimes", "").split(";")
+        self.assertEqual(len(minute_values), 61)
+        self.assertEqual(minute_values[0], "207.0 830 126")
+        self.assertEqual(minute_values[1], "213.0 830 126")
+        self.assertEqual(minute_values[-1], "567.0 830 126")
+        self.assertEqual(minute_key_times[1], "0.016666667")
+        self.assertEqual(minute_key_times[-1], "1.000000000")
+        self.assertEqual(minute_animation.get("dur"), "3600s")
+        self.assertEqual(minute_animation.get("calcMode"), "discrete")
+
+        hour_animation = element_by_id(rendered, "clock-hour-sweep")
+        self.assertEqual(len(hour_animation.get("values", "").split(";")), 721)
+        self.assertEqual(hour_animation.get("dur"), "43200s")
+        self.assertEqual(hour_animation.get("calcMode"), "discrete")
         self.assertIn(
             "Guntur weather: windy, fog",
             element_by_id(rendered, "description").text,

@@ -91,10 +91,10 @@
   <title id="clock-time">8:18 PM IST</title>
   <rect x="786" y="82" width="88" height="88" rx="44" fill="#f3e8d2" stroke="#11171d" stroke-width="6"/>
   <path id="clock-minute-hand" d="M830 126V101" fill="none" stroke="#34323a" stroke-width="4" transform="rotate(112.1 830 126)">
-    <animateTransform id="clock-minute-sweep" attributeName="transform" type="rotate" from="112.1 830 126" to="472.1 830 126" dur="3600s" calcMode="linear" repeatCount="indefinite"/>
+    <animateTransform id="clock-minute-sweep" attributeName="transform" type="rotate" values="112.1 830 126;118.1 830 126" keyTimes="0;1" dur="3600s" calcMode="discrete" repeatCount="indefinite"/>
   </path>
   <path id="clock-hour-hand" d="M830 126V108" fill="none" stroke="#34323a" stroke-width="5" transform="rotate(249.3 830 126)">
-    <animateTransform id="clock-hour-sweep" attributeName="transform" type="rotate" from="249.3 830 126" to="609.3 830 126" dur="43200s" calcMode="linear" repeatCount="indefinite"/>
+    <animateTransform id="clock-hour-sweep" attributeName="transform" type="rotate" values="249.3 830 126;249.8 830 126" keyTimes="0;1" dur="43200s" calcMode="discrete" repeatCount="indefinite"/>
   </path>
   </g>
   <rect x="760" y="208" width="170" height="10" fill="#714c37"/>
