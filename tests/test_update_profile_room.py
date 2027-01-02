@@ -34,9 +34,10 @@ class RoomRenderingTests(unittest.TestCase):
         weather = {
             "temperature_2m": 22,
             "apparent_temperature": 23,
-            "is_day": 0,
             "weather_code": 45,
             "wind_speed_10m": 35,
+            "sunrise": "2027-01-01T06:30",
+            "sunset": "2027-01-01T17:50",
         }
 
         rendered = render_room(
@@ -105,9 +106,10 @@ class RoomRenderingTests(unittest.TestCase):
         weather = {
             "temperature_2m": 1,
             "apparent_temperature": -2,
-            "is_day": 1,
             "weather_code": 71,
             "wind_speed_10m": 4,
+            "sunrise": "2027-01-01T06:30",
+            "sunset": "2027-01-01T17:50",
         }
 
         rendered = render_room(
@@ -144,14 +146,19 @@ class RoomRenderingTests(unittest.TestCase):
 
 class WeatherRequestTests(unittest.TestCase):
     def test_fetches_current_weather_for_guntur(self) -> None:
+        today = datetime.now(TIMEZONE).date().isoformat()
         payload = {
             "current": {
                 "temperature_2m": 31.2,
                 "apparent_temperature": 35.1,
-                "is_day": 1,
                 "weather_code": 2,
                 "wind_speed_10m": 12.3,
-            }
+            },
+            "daily": {
+                "time": [today],
+                "sunrise": [f"{today}T06:30"],
+                "sunset": [f"{today}T17:50"],
+            },
         }
         with patch(
             "scripts.update_profile_room.urlopen",
@@ -160,9 +167,11 @@ class WeatherRequestTests(unittest.TestCase):
             weather = fetch_weather()
 
         self.assertEqual(weather["weather_code"], 2)
+        self.assertEqual(weather["sunset"], f"{today}T17:50")
         query = parse_qs(urlparse(open_url.call_args.args[0].full_url).query)
         self.assertEqual(query["latitude"], ["16.3067"])
         self.assertEqual(query["longitude"], ["80.4365"])
+        self.assertEqual(query["daily"], ["sunrise,sunset"])
 
     def test_cache_key_tracks_the_refreshed_room_svg(self) -> None:
         markdown = '<img src="./pixel-studio.svg" alt="Room">'

@@ -23,8 +23,10 @@ WEATHER_PARAMS = {
     "latitude": "16.3067",
     "longitude": "80.4365",
     "current": (
-        "temperature_2m,apparent_temperature,is_day,weather_code,wind_speed_10m"
+        "temperature_2m,apparent_temperature,weather_code,wind_speed_10m"
     ),
+    "daily": "sunrise,sunset",
+    "forecast_days": "2",
     "timezone": TIMEZONE.key,
     "temperature_unit": "celsius",
     "wind_speed_unit": "kmh",
@@ -73,13 +75,29 @@ def fetch_weather() -> dict:
     required = (
         "temperature_2m",
         "apparent_temperature",
-        "is_day",
         "weather_code",
         "wind_speed_10m",
     )
     if not isinstance(current, dict) or any(key not in current for key in required):
         raise RuntimeError("Weather service returned incomplete current conditions.")
-    return current
+    daily = payload.get("daily") if isinstance(payload, dict) else None
+    if not isinstance(daily, dict):
+        raise RuntimeError("Weather service returned no sunrise or sunset data.")
+    dates = daily.get("time")
+    sunrises = daily.get("sunrise")
+    sunsets = daily.get("sunset")
+    if not all(isinstance(values, list) for values in (dates, sunrises, sunsets)):
+        raise RuntimeError("Weather service returned invalid sunrise or sunset data.")
+    today = datetime.now(TIMEZONE).date().isoformat()
+    try:
+        index = dates.index(today)
+        sunrise = sunrises[index]
+        sunset = sunsets[index]
+    except (ValueError, IndexError) as error:
+        raise RuntimeError("Weather service returned no solar times for today.") from error
+    if not isinstance(sunrise, str) or not isinstance(sunset, str):
+        raise RuntimeError("Weather service returned invalid sunrise or sunset times.")
+    return {**current, "sunrise": sunrise, "sunset": sunset}
 
 
 def weather_layers(weather: dict) -> set[str]:
@@ -206,7 +224,13 @@ def minute_steps(start_angle: float, minutes_per_cycle: int) -> tuple[str, str]:
 
 def render_room(svg: str, now: datetime, weather: dict) -> str:
     local_time = now.astimezone(TIMEZONE)
-    is_day = bool(int(weather["is_day"]))
+    sunrise = datetime.fromisoformat(weather["sunrise"])
+    sunset = datetime.fromisoformat(weather["sunset"])
+    if sunrise.tzinfo is None:
+        sunrise = sunrise.replace(tzinfo=TIMEZONE)
+    if sunset.tzinfo is None:
+        sunset = sunset.replace(tzinfo=TIMEZONE)
+    is_day = sunrise <= local_time < sunset
     layers = weather_layers(weather)
     color = sky_color(layers, is_day)
     for pane in range(1, 5):

@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="./pixel-studio.svg?v=aca08dc374bc" alt="Pixel-art coding room with a live IST clock, Guntur weather, recent commits, and language books." width="100%">
+<img src="./pixel-studio.svg?v=a6092650ee71" alt="Pixel-art coding room with a live IST clock, Guntur weather, recent commits, and language books." width="100%">
 
 </div>
 
-The monitor scrolls through recent commits only. The bookshelf turns my most-used repository languages into labeled book spines. The window shows current Guntur weather from Open-Meteo and refreshes with the profile every five minutes, even when this page is closed. The clock hands tick once per minute in IST, while clouds drift left to right and the current weather layers animate. GitHub Actions supports scheduled runs no more frequently than every five minutes.
+The monitor scrolls through recent commits only. The bookshelf turns my most-used repository languages into labeled book spines. The window shows current Guntur weather from Open-Meteo and refreshes with the profile every five minutes, even when this page is closed. Day and night follow Guntur's local sunrise and sunset; the clock hands use the current IST time, while clouds drift left to right and weather layers animate. GitHub Actions supports scheduled runs no more frequently than every five minutes.
 
 [GitHub](https://github.com/teja866)
 
