@@ -4,13 +4,13 @@
 
 </div>
 
-The monitor scrolls through recent commits only. The bookshelf turns my most-used repository languages into labeled book spines. The window shows current Guntur weather from Open-Meteo and refreshes with the profile every five minutes. The analog clock hands tick once per minute in IST between refreshes.
+The monitor scrolls through recent commits only. The bookshelf turns my most-used repository languages into labeled book spines. The window shows current Guntur weather from Open-Meteo and refreshes with the profile every five minutes. The analog clock hands tick once per minute in IST between refreshes. GitHub Actions supports scheduled runs no more frequently than every five minutes.
 
 [GitHub](https://github.com/teja866)
 
 <img src="./profile-about.svg?v=2cf2bdbf972a" alt="About: B V B S N D S Gnana Teja, Computer Science Engineering student at K L University, working on coding-solutions. Profile totals update automatically." width="100%">
 
-<img src="./profile-stats.svg?v=4c5378ec0bda" alt="Automatically updated commits, pull requests, stars, and contribution streak." width="100%">
+<img src="./profile-stats.svg?v=6bf2296aca41" alt="Account-lifetime GitHub commits, pull requests, current public repository stars, and all-time best contribution streak." width="100%">
 
 <img src="./profile-projects.svg" alt="Projects" width="100%">
 
@@ -41,4 +41,4 @@ The monitor scrolls through recent commits only. The bookshelf turns my most-use
   </tr>
 </table>
 
-<img src="https://raw.githubusercontent.com/teja866/teja866/output/profile-activity.svg?v=202701021436" alt="Animated GitHub contribution heat map with a snake and current streak statistics." width="100%">
+<img src="https://raw.githubusercontent.com/teja866/teja866/output/profile-activity.svg?v=679903f780a0" alt="Animated GitHub contribution heat map with a snake and current streak statistics." width="100%">

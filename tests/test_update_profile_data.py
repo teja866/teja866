@@ -1,11 +1,18 @@
 import unittest
 from datetime import date, timedelta
+from pathlib import Path
+from shutil import copy
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
+import scripts.update_profile_data as profile_data
 from scripts.update_profile_data import (
+    aggregate_lifetime_contributions,
     language_book_style,
     replace_activity_image_cache_key,
     replace_svg_image_cache_key,
     streaks,
+    update_assets,
 )
 
 
@@ -37,6 +44,126 @@ class StreakTests(unittest.TestCase):
         days = contribution_days(today - timedelta(days=4), [1, 1, 0, 1, 1])
 
         self.assertEqual(streaks([{"contributionDays": days}], today), (2, 2))
+
+
+class LifetimeContributionTests(unittest.TestCase):
+    def test_aggregation_sums_yearly_totals_and_keeps_cross_year_streak(self) -> None:
+        collections = [
+            {
+                "totalCommitContributions": 12,
+                "totalPullRequestContributions": 2,
+                "contributionCalendar": {
+                    "totalContributions": 1,
+                    "weeks": [
+                        {
+                            "contributionDays": [
+                                {"date": "2025-12-31", "contributionCount": 1}
+                            ]
+                        }
+                    ],
+                },
+            },
+            {
+                "totalCommitContributions": 34,
+                "totalPullRequestContributions": 5,
+                "contributionCalendar": {
+                    "totalContributions": 2,
+                    "weeks": [
+                        {
+                            "contributionDays": [
+                                {"date": "2025-12-31", "contributionCount": 1},
+                                {"date": "2026-01-01", "contributionCount": 1},
+                                {"date": "2026-01-02", "contributionCount": 1},
+                            ]
+                        }
+                    ],
+                },
+            },
+        ]
+
+        lifetime = aggregate_lifetime_contributions(collections)
+
+        self.assertEqual(lifetime["totalCommitContributions"], 46)
+        self.assertEqual(lifetime["totalPullRequestContributions"], 7)
+        self.assertEqual(lifetime["contributionCalendar"]["totalContributions"], 3)
+        self.assertEqual(
+            streaks(lifetime["contributionCalendar"]["weeks"], date(2026, 1, 2)),
+            (3, 3),
+        )
+
+    def test_stats_card_uses_lifetime_totals(self) -> None:
+        assets = (
+            "README.md",
+            "pixel-studio.svg",
+            "profile-about.svg",
+            "profile-stats.svg",
+            "profile-activity.svg",
+            "project-soaproject.svg",
+            "project-coding-solutions.svg",
+            "project-codeforces.svg",
+            "project-triocinemas.svg",
+        )
+        repos = [
+            {
+                "name": name,
+                "stargazers_count": 1,
+                "language": "Python",
+                "pushed_at": "2027-01-01T00:00:00Z",
+            }
+            for name in ("SOAPROJECT", "coding-solutions", "codeforces", "TRIOCINEMAS")
+        ]
+        today = date.today()
+        all_time = {
+            "totalCommitContributions": 1234,
+            "totalPullRequestContributions": 56,
+            "contributionCalendar": {
+                "totalContributions": 1500,
+                "weeks": [
+                    {
+                        "contributionDays": contribution_days(
+                            today - timedelta(days=2), [1, 1, 1]
+                        )
+                    }
+                ],
+            },
+        }
+        contributions = {
+            "contributionCalendar": {
+                "weeks": [
+                    {
+                        "contributionDays": contribution_days(today, [0])
+                    }
+                ]
+            }
+        }
+
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for asset in assets:
+                copy(profile_data.ROOT / asset, root / asset)
+            with (
+                patch.object(profile_data, "ROOT", root),
+                patch.object(
+                    profile_data,
+                    "avatar_data_uri",
+                    return_value="data:image/png;base64,AA==",
+                ),
+            ):
+                update_assets(
+                    {
+                        "followers": 1,
+                        "public_repos": 4,
+                        "avatar_url": "https://avatars.githubusercontent.com/test",
+                    },
+                    repos,
+                    contributions,
+                    all_time,
+                    ["one", "two", "three", "four"],
+                )
+
+            stats = (root / "profile-stats.svg").read_text(encoding="utf-8")
+            self.assertRegex(stats, r'id="stat-commits"[^>]*>1234</text>')
+            self.assertRegex(stats, r'id="stat-pull-requests"[^>]*>56</text>')
 
 
 class ActivityImageCacheTests(unittest.TestCase):

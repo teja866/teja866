@@ -21,7 +21,7 @@ USERNAME = "teja866"
 TIMEZONE = ZoneInfo("Asia/Kolkata")
 API_URL = "https://api.github.com"
 GRAPHQL_QUERY = """
-query($login: String!, $yearStart: DateTime!, $now: DateTime!) {
+query($login: String!) {
   user(login: $login) {
     contributionsCollection {
       contributionCalendar {
@@ -34,11 +34,23 @@ query($login: String!, $yearStart: DateTime!, $now: DateTime!) {
         }
       }
     }
-    yearToDate: contributionsCollection(from: $yearStart, to: $now) {
+  }
+}
+"""
+YEARLY_CONTRIBUTIONS_QUERY = """
+query($login: String!, $from: DateTime!, $to: DateTime!) {
+  user(login: $login) {
+    contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
       totalPullRequestContributions
       contributionCalendar {
         totalContributions
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+          }
+        }
       }
     }
   }
@@ -109,6 +121,33 @@ def api_json(url: str, payload: dict | None = None) -> dict | list:
         raise RuntimeError(f"GitHub API request failed for {url}: {error}") from error
 
 
+def aggregate_lifetime_contributions(collections: list[dict]) -> dict:
+    total_commits = 0
+    total_pull_requests = 0
+    total_contributions = 0
+    days_by_date: dict[str, dict] = {}
+    for collection in collections:
+        calendar = collection.get("contributionCalendar")
+        if not isinstance(calendar, dict):
+            raise RuntimeError("GitHub returned an invalid contribution calendar.")
+        total_commits += int(collection["totalCommitContributions"])
+        total_pull_requests += int(collection["totalPullRequestContributions"])
+        total_contributions += int(calendar["totalContributions"])
+        for week in calendar["weeks"]:
+            for day in week["contributionDays"]:
+                days_by_date[day["date"]] = day
+
+    days = [days_by_date[key] for key in sorted(days_by_date)]
+    return {
+        "totalCommitContributions": total_commits,
+        "totalPullRequestContributions": total_pull_requests,
+        "contributionCalendar": {
+            "totalContributions": total_contributions,
+            "weeks": [{"contributionDays": days}],
+        },
+    }
+
+
 def fetch_profile_data() -> tuple[dict, list[dict], dict, dict, list[str]]:
     profile = api_json(f"{API_URL}/users/{USERNAME}")
     repos = api_json(f"{API_URL}/users/{USERNAME}/repos?per_page=100&sort=updated")
@@ -116,15 +155,12 @@ def fetch_profile_data() -> tuple[dict, list[dict], dict, dict, list[str]]:
         raise RuntimeError("GitHub returned an unexpected profile or repository response.")
 
     now = datetime.now(TIMEZONE)
-    year_start = now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
     graphql = api_json(
         f"{API_URL}/graphql",
         {
             "query": GRAPHQL_QUERY,
             "variables": {
                 "login": USERNAME,
-                "yearStart": year_start.isoformat(),
-                "now": now.isoformat(),
             },
         },
     )
@@ -135,11 +171,56 @@ def fetch_profile_data() -> tuple[dict, list[dict], dict, dict, list[str]]:
     if not user:
         raise RuntimeError(f"GitHub returned no contribution data for {USERNAME}.")
     contributions = user["contributionsCollection"]
-    year_to_date = user.get("yearToDate")
-    if not isinstance(year_to_date, dict):
+
+    created_at = profile.get("created_at")
+    if not isinstance(created_at, str):
+        raise RuntimeError(f"GitHub returned no account creation date for {USERNAME}.")
+    try:
+        created_year = datetime.fromisoformat(
+            created_at.replace("Z", "+00:00")
+        ).year
+    except ValueError as error:
         raise RuntimeError(
-            f"GitHub returned no year-to-date contribution data for {USERNAME}."
+            f"GitHub returned an invalid account creation date for {USERNAME}."
+        ) from error
+
+    yearly_collections = []
+    for year in range(created_year, now.year + 1):
+        year_start = datetime(year, 1, 1, tzinfo=TIMEZONE)
+        year_end = min(
+            datetime(year + 1, 1, 1, tzinfo=TIMEZONE) - timedelta(seconds=1),
+            now,
         )
+        yearly_graphql = api_json(
+            f"{API_URL}/graphql",
+            {
+                "query": YEARLY_CONTRIBUTIONS_QUERY,
+                "variables": {
+                    "login": USERNAME,
+                    "from": year_start.isoformat(),
+                    "to": year_end.isoformat(),
+                },
+            },
+        )
+        if not isinstance(yearly_graphql, dict) or yearly_graphql.get("errors"):
+            errors = (
+                yearly_graphql.get("errors", [])
+                if isinstance(yearly_graphql, dict)
+                else []
+            )
+            raise RuntimeError(f"GitHub contribution query failed: {errors}")
+        yearly_user = yearly_graphql.get("data", {}).get("user")
+        collection = (
+            yearly_user.get("contributionsCollection")
+            if isinstance(yearly_user, dict)
+            else None
+        )
+        if not isinstance(collection, dict):
+            raise RuntimeError(
+                f"GitHub returned no contribution data for {USERNAME} in {year}."
+            )
+        yearly_collections.append(collection)
+    all_time = aggregate_lifetime_contributions(yearly_collections)
 
     recent_commits: list[tuple[str, str, str]] = []
     active_repos = sorted(
@@ -172,7 +253,7 @@ def fetch_profile_data() -> tuple[dict, list[dict], dict, dict, list[str]]:
     ]
     while len(messages) < 4:
         messages.append("No recent commits")
-    return profile, repos, contributions, year_to_date, messages
+    return profile, repos, contributions, all_time, messages
 
 
 def replace_text(svg: str, element_id: str, text: str) -> str:
@@ -322,7 +403,7 @@ def update_assets(
     profile: dict,
     repos: list[dict],
     contributions: dict,
-    year_to_date: dict,
+    all_time: dict,
     messages: list[str],
 ) -> None:
     repo_by_name = {repo["name"]: repo for repo in repos}
@@ -342,7 +423,8 @@ def update_assets(
     calendar = contributions["contributionCalendar"]
     weeks = calendar["weeks"]
     today = datetime.now(TIMEZONE).date()
-    current_streak, best_streak = streaks(weeks, today)
+    lifetime_calendar = all_time["contributionCalendar"]
+    current_streak, best_streak = streaks(lifetime_calendar["weeks"], today)
 
     about_path = ROOT / "profile-about.svg"
     about = about_path.read_text(encoding="utf-8")
@@ -369,8 +451,8 @@ def update_assets(
     stats_path = ROOT / "profile-stats.svg"
     stats = stats_path.read_text(encoding="utf-8")
     for element_id, value in (
-        ("stat-commits", str(int(year_to_date["totalCommitContributions"]))),
-        ("stat-pull-requests", str(int(year_to_date["totalPullRequestContributions"]))),
+        ("stat-commits", str(int(all_time["totalCommitContributions"]))),
+        ("stat-pull-requests", str(int(all_time["totalPullRequestContributions"]))),
         ("stat-stars", str(stars)),
         ("stat-best-streak", str(best_streak)),
     ):
@@ -389,7 +471,7 @@ def update_assets(
         ("activity-best-streak", f"{best_streak} day" + ("" if best_streak == 1 else "s")),
         (
             "activity-total",
-            str(int(year_to_date["contributionCalendar"]["totalContributions"])),
+            str(int(lifetime_calendar["totalContributions"])),
         ),
     )
     for element_id, value in activity_values:
@@ -442,13 +524,13 @@ def update_assets(
 
 
 def main() -> None:
-    profile, repos, contributions, year_to_date, messages = fetch_profile_data()
-    update_assets(profile, repos, contributions, year_to_date, messages)
+    profile, repos, contributions, all_time, messages = fetch_profile_data()
+    update_assets(profile, repos, contributions, all_time, messages)
     print(
         "Updated profile data: "
-        f"{year_to_date['totalCommitContributions']} commits, "
-        f"{year_to_date['totalPullRequestContributions']} pull requests, "
-        f"{year_to_date['contributionCalendar']['totalContributions']} contributions."
+        f"{all_time['totalCommitContributions']} lifetime commits, "
+        f"{all_time['totalPullRequestContributions']} lifetime pull requests, "
+        f"{all_time['contributionCalendar']['totalContributions']} contributions."
     )
 
 
