@@ -27,10 +27,13 @@ jobs:
       - name: Test profile generators
         run: python3 -m unittest discover -s tests -v
 
-      - name: Update room and live profile data
-        run: |
-          python3 scripts/update_profile_data.py
-          python3 scripts/update_profile_room.py
+      - name: Update live profile data
+        id: profile-data
+        continue-on-error: true
+        run: python3 scripts/update_profile_data.py
+
+      - name: Update room and current weather
+        run: python3 scripts/update_profile_room.py
 
       - name: Commit updated profile assets
         run: |
@@ -51,3 +54,9 @@ jobs:
           fi
           git commit -m "Update Pixel Studio room for local time"
           git push
+
+      - name: Report profile data refresh failure
+        if: steps.profile-data.outcome == 'failure'
+        run: |
+          echo "::error::Profile data refresh failed; the room and clock were still updated."
+          exit 1
