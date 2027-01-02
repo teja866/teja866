@@ -194,7 +194,7 @@ def replace_activity_image_cache_key(markdown: str, version: str) -> str:
 def minute_steps(start_angle: float, minutes_per_cycle: int) -> tuple[str, str]:
     degrees_per_minute = 360 / minutes_per_cycle
     values = ";".join(
-        f"{start_angle + step * degrees_per_minute:.1f} 830 126"
+        f"{start_angle + step * degrees_per_minute:.2f} 830 126"
         for step in range(minutes_per_cycle + 1)
     )
     key_times = ";".join(
@@ -230,8 +230,8 @@ def render_room(svg: str, now: datetime, weather: dict) -> str:
         + local_time.second
     )
     hour_angle = elapsed_hour_seconds / 120
-    minute_text = f"{minute_angle:.1f}"
-    hour_text = f"{hour_angle:.1f}"
+    minute_text = f"{minute_angle:.2f}"
+    hour_text = f"{hour_angle:.2f}"
     minute_values, minute_key_times = minute_steps(minute_angle, 60)
     hour_values, hour_key_times = minute_steps(hour_angle, 720)
     svg = set_attribute(

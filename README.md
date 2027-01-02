@@ -4,7 +4,7 @@
 
 </div>
 
-The monitor scrolls through recent commits only. The bookshelf turns my most-used repository languages into labeled book spines. The window shows current Guntur weather from Open-Meteo and refreshes with the profile every five minutes. The analog clock hands tick once per minute in IST between refreshes.
+The monitor scrolls through recent commits only. The bookshelf turns my most-used repository languages into labeled book spines. The window shows current Guntur weather from Open-Meteo and refreshes with the profile every five minutes, even when this page is closed. The clock hands tick once per minute in IST, while clouds drift left to right and the current weather layers animate. GitHub Actions supports scheduled runs no more frequently than every five minutes.
 
 [GitHub](https://github.com/teja866)
 

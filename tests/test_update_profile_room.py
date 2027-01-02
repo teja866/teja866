@@ -48,6 +48,14 @@ class RoomRenderingTests(unittest.TestCase):
         self.assertEqual(element_by_id(rendered, "window-moon").get("display"), "inline")
         self.assertEqual(element_by_id(rendered, "window-sun").get("display"), "none")
         self.assertEqual(
+            element_by_id(rendered, "clock-minute-hand").get("transform"),
+            "rotate(207.00 830 126)",
+        )
+        self.assertEqual(
+            element_by_id(rendered, "clock-hour-hand").get("transform"),
+            "rotate(317.25 830 126)",
+        )
+        self.assertEqual(
             element_by_id(rendered, "window-weather-fog").get("display"), "inline"
         )
         self.assertEqual(
@@ -57,9 +65,9 @@ class RoomRenderingTests(unittest.TestCase):
         minute_values = minute_animation.get("values", "").split(";")
         minute_key_times = minute_animation.get("keyTimes", "").split(";")
         self.assertEqual(len(minute_values), 61)
-        self.assertEqual(minute_values[0], "207.0 830 126")
-        self.assertEqual(minute_values[1], "213.0 830 126")
-        self.assertEqual(minute_values[-1], "567.0 830 126")
+        self.assertEqual(minute_values[0], "207.00 830 126")
+        self.assertEqual(minute_values[1], "213.00 830 126")
+        self.assertEqual(minute_values[-1], "567.00 830 126")
         self.assertEqual(minute_key_times[1], "0.016666667")
         self.assertEqual(minute_key_times[-1], "1.000000000")
         self.assertEqual(minute_animation.get("dur"), "3600s")
@@ -69,10 +77,29 @@ class RoomRenderingTests(unittest.TestCase):
         self.assertEqual(len(hour_animation.get("values", "").split(";")), 721)
         self.assertEqual(hour_animation.get("dur"), "43200s")
         self.assertEqual(hour_animation.get("calcMode"), "discrete")
+        self.assertEqual(
+            hour_animation.get("values", "").split(";")[0],
+            "317.25 830 126",
+        )
         self.assertIn(
             "Guntur weather: windy, fog",
             element_by_id(rendered, "description").text,
         )
+
+    def test_clouds_move_left_to_right_continuously(self) -> None:
+        cloud_group = element_by_id(self.svg, "window-weather-clouds")
+        animation = next(
+            element
+            for element in cloud_group
+            if element.tag.endswith("animateTransform")
+        )
+        start_x, end_x = (
+            float(value.split()[0])
+            for value in animation.get("values", "").split(";")
+        )
+
+        self.assertGreater(end_x, start_x)
+        self.assertEqual(animation.get("repeatCount"), "indefinite")
 
     def test_day_snow_uses_sun_and_snowfall_visuals(self) -> None:
         weather = {
